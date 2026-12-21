@@ -31,6 +31,9 @@ step whose permission is "no". If a step fails, carry on and say so in the summa
    the oldest Last Checked Date. Search the web once for each. Keep a role only if the result is a live posting on the company's own site or
    job board. Then check each board in `extra_boards` with one search, and do one search for a different entry in `searches` each day. Add them to the same file.
 
+   **School careers site.** If `my-setup.md` has one that Claude may read and this run is on my computer, do the jobs part of `recruiting/automation/school-careers.md` now, and its events part after
+   step 8. Not signed in: say so and go on.
+
 4. **Scan.** `python3 -I recruiting/automation/scan.py --extra [that file]`, once, with a 5-minute timeout. If the output is cut short, read the file it was saved to. Each role comes back with a ready `row` in New Leads order. Add "Reddit
    post, check the employer is real" to the Notes of Reddit roles. Mention any `feed_errors`.
 

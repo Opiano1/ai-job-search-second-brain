@@ -34,6 +34,10 @@ A tick never sends a message or an application.
 A role you marked Submit still waits for you when the form has a question only you can answer, a CAPTCHA, an account to create, a test or a
 security code, or when someone there has offered you a referral.
 
+## What to do at each stage
+
+`recruiting/playbook.md` has seven stages, from "know what you want" to "decide between offers". Say "where am I in the playbook?" and you get your stage and the next three things. To dos carries the dates.
+
 ## What needs your computer
 
 | Job | Computer off or asleep? |
@@ -42,6 +46,7 @@ security code, or when someone there has offered you a referral.
 | Morning scan on this computer | Waits until the computer is awake and the Claude app is open |
 | Preparing kits on this computer | Waits. It needs your documents, and saves its work in this folder |
 | Preparing kits in the cloud (optional) | Works. Up to 6 an evening, saved in your private repository |
+| Reading your school's careers site | Waits. It needs your browser, signed in |
 | Sending applications | Waits. It needs your browser, and your yes |
 
 For the jobs on your computer: keep it plugged in and awake at those times, with the Claude app and your browser open. Closing a laptop's lid puts it to sleep.
@@ -49,5 +54,5 @@ For the jobs on your computer: keep it plugged in and awake at those times, with
 ## What it can't do
 
 - Read LinkedIn, Indeed, Glassdoor or Reddit directly. Those come in through their alert emails, so good alerts matter.
-- See jobs behind a login, such as a university careers site. Switch on its email alerts, or say "add this job" with the link or text.
+- See jobs behind a login, except your school's careers site when you've set that up and are signed in (INSEAD's CareerGlobe is built in). For others, say "add this job" with the link or text.
 - Promise that a company's software ranks you well. It checks that your resume can be read and uses the posting's words where they're true.

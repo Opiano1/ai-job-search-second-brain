@@ -1,6 +1,12 @@
 # Setup guide, step by step
 
-For anyone. You don't need to know how to code. You click, copy, paste and answer questions, and Claude does the technical part.
+For anyone. You don't need to know how to code, and you don't need anything installed yet. You click, copy, paste and answer questions, and the AI does the technical part.
+
+**The short version:** install the Claude app, Python and Chrome. Download this folder. Put your resume in it. Open the folder in Claude, paste one prompt, answer the questions.
+
+**Using ChatGPT, Gemini, Cursor or Copilot instead?** Read [Which AI tool should I use?](OTHER-AI-TOOLS.md) first, then come back for steps A2 to A5.
+
+**At INSEAD, or another school with its own careers site?** Do Part A, then read [For students](#for-students).
 
 **How to use this page.** Do Part A to get it running. That is enough for daily use. Part B makes the morning scan run while your computer is off. Part C does the same for the application
 documents, and is optional. If a screen looks different from what you read here, tell Claude what you see: menus change.
@@ -12,6 +18,20 @@ documents, and is optional. If a screen looks different from what you read here,
 | C | Resumes and letters prepared, computer on or off | The same GitHub account, and Git | Optional |
 
 ---
+
+## Words you'll meet
+
+| Word | What it means here |
+|---|---|
+| **Repository** ("repo") | A folder of files on the GitHub website. This system is one |
+| **ZIP** | A folder squeezed into one file for downloading. Double-click it to open it. On Windows, right-click and choose **Extract All** |
+| **Prompt** | The message you paste to the AI to tell it what to do |
+| **Python** | A free program the system uses to read job boards and make PDFs. You install it once and never open it |
+| **Connector** | A switch that lets Claude use your Gmail, Drive or Sheets. You turn it on, and you can turn it off |
+| **Extension** | A small add-on inside Chrome |
+| **Tracker** | The spreadsheet with your jobs, applications, contacts and to dos |
+| **Kit** | The documents for one application: resume, cover letter and form answers |
+| **Scan** | The daily search for new jobs |
 
 ## Before you start: what you need
 
@@ -66,6 +86,9 @@ Open the folder, then `inbox`:
 - `1-resume`: every version of your resume
 - `2-writing`: three to five things you wrote yourself
 - `3-other`: optional. LinkedIn profile as PDF, companies you like, postings you would love
+- `4-career-guides`: optional. Guides, resume rules or a careers calendar from your school or adviser
+
+**No resume yet?** Carry on. The setup asks about your last roles and builds one from your answers. **LinkedIn as a PDF:** on your profile, click **More** or **Resources**, then **Save to PDF**.
 
 ### A6. Connect Gmail, Drive and Sheets to Claude
 1. Go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors) and sign in with the same account.
@@ -75,15 +98,17 @@ Open the folder, then `inbox`:
 Prefer not to? You can skip any of them. The system then uses files on your computer and shows its summary in the app.
 
 ### A7. Start the setup
-1. In the Claude app, click **Code**, then choose the folder: the one that has `CLAUDE.md` in it.
+1. In the Claude app, click **Code**. Above or below the message box, click the folder button and choose your folder: the one that has `CLAUDE.md` in it. If you see another folder with the same name inside, choose the inner one.
 2. Double-click `START-HERE.html` in the folder. It opens in your browser. Click **Copy the setup prompt**.
 3. Paste it into the message box in Claude and press Enter.
 4. Answer the questions. Claude goes one step at a time and waits for you.
 
 **When Claude asks for permission** to run something, read what it says. Allow what fits the step you are on. You can say no and ask why.
 
-What the setup covers: your documents, permissions, an interview about the jobs you want, your facts, your writing voice, job filters, target companies, your focus list and pitch, the tracker with its
-To dos tab, your resume, a real test scan, what may be sent, and the daily jobs.
+What the setup covers: your documents, permissions, an interview about the jobs you want, your facts, your writing voice, job filters, target companies, your focus list, your dated playbook, the tracker
+with its To dos tab, your resume, a real test scan, what may be sent, and the daily jobs.
+
+You don't have to do it in one sitting. Your answers are saved as you go.
 
 **Stopped halfway?** Open the same folder in Claude and type `continue my setup`.
 
@@ -137,6 +162,26 @@ Without this, resumes and letters are prepared by your computer in the evening, 
 
 ---
 
+## For students
+
+**Your careers team's advice comes first.** Put your own copies of their guides in `inbox/4-career-guides`, then say: "read my career guides and fit my plan to them". The AI uses them for your resume format, your
+dates and your strategy. They stay on your computer. Don't upload them anywhere: they belong to your school. The advice inside this system is general and written from scratch. It doesn't replace theirs.
+
+**INSEAD's CareerGlobe.** The system can read new jobs and events there, score them for you and list the events worth your time.
+1. Sign in to CareerGlobe in Chrome yourself. The system never types your password.
+2. In your folder, tell Claude: "set up my school's careers site".
+3. Answer two questions: may it read the site in your browser, and who registers for events, you or it. "Ask me" is the default.
+4. It runs on weekdays when your computer is on and you're signed in. You can also say "check CareerGlobe".
+
+**Another school.** Many careers sites run on the same platform, 12twenty, but this has only been tested on INSEAD's. Try it, and use the site's email alerts if it finds nothing.
+
+**Use it fairly.** It reads what you can see yourself, for your own search. Don't pass on listings or alumni contacts, and check your school's rules on AI tools. If they say no, leave this part off: the rest works
+without it.
+
+**What to do when.** `recruiting/playbook.md` has seven stages, and a table for business school. Ask: "where am I in the playbook?"
+
+---
+
 ## Every day, once it runs
 
 | When | You |
@@ -146,6 +191,7 @@ Without this, resumes and letters are prepared by your computer in the evening, 
 | Evening | Read the documents it prepared. Say yes, or send them yourself |
 | When something happens | Tell Claude in your own words: "I messaged Sam", "call with Ada on Friday at 3", "they said no" |
 | Once a week | Say "weekly review" |
+| When you feel lost | Say "where am I in the playbook?" |
 
 **Using To dos.** Tick **Done**, or change **Progress** to "Message sent" or "Call booked". At the next run, or straight away if you tell Claude, your contacts and applications are updated to match and the next
 step appears. Add your own to dos on an empty row. A tick never sends anything.
@@ -169,6 +215,8 @@ step appears. Add your own to dos on an empty row. A tick never sends anything.
 | To dos and another tab disagree | Say "sync my to dos" and it tells you what changed |
 | "STOPPED" in a message | It noticed a problem and changed nothing. Paste the message to Claude |
 | You reached your usage limit | Wait until it resets, ask for fewer kits a day, or look at a bigger plan |
+| "I can't find CLAUDE.md" or the AI knows nothing about the system | The wrong folder is open. Choose the one with `CLAUDE.md` directly inside |
+| CareerGlobe "not checked" | Sign in to it in Chrome, then say "check CareerGlobe" |
 | Anything else | Say what you did and what you see, or paste a screenshot |
 
 ---

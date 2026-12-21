@@ -5,6 +5,7 @@
 | Mornings | Clean up the tracker, find new roles, tell me | On this computer: `.claude/skills/leads/SKILL.md`. In the cloud: `cloud-instructions.md`, set up with `cloud-setup.md` |
 | Later the same day, on this computer | Prepare a kit for every role marked Submit or Apply. Submit roles go out as `submit.md` allows | `.claude/skills/apply-kits/SKILL.md` |
 | Optional, evenings, in the cloud | Kits while this computer is off. Never applies | `cloud-kits-instructions.md`, set up with `cloud-kits-setup.md` |
+| Weekdays, on this computer, if I have one | My school's careers site: jobs and events | `school-careers.md` |
 | When I ask | A kit for a role I found, prep, outreach, alumni, stage updates, weekly review | `.claude/skills/tracker/SKILL.md` |
 
 My tracker's link, my email, my times, where the scan runs and what Claude may send are in `my-setup.md`.

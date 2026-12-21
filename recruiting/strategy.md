@@ -1,5 +1,7 @@
 # My job search strategy
 
+This page is the thinking. `playbook.md` is the order: what to do at each stage.
+
 Status: not filled in. `/setup` fills it in with you, and "weekly review" keeps it honest. Lines with [?] are yours to answer.
 
 ## What I'm going for
@@ -33,6 +35,19 @@ Sending more applications feels like progress. Depth works better: a tailored ap
 **Before I ask for a referral:** they know something of my work; there is one named, open role; I can say in two sentences why I fit; and they can easily say no.
 If one is missing, have another conversation first.
 
+**What people need to feel before they put their name next to yours:** that you're interested in them, that you're good at something specific, that you say the same thing to everyone,
+that you give something back, and that helping you is easy. Which one is my weak spot? [?]
+
+**Other cultures, other habits.** In some places a direct ask is polite, in others it comes after a few conversations. Start careful, then follow the other person.
+
+## Resume
+
+- Before each application, finish this sentence: "the best reason they'd hesitate about me is...". The top third of the page answers it.
+- Give space to what matters for this role, not the same number of lines to every job.
+- Each line: what I did, in what situation, what changed because of it. Start with a real action, not "responsible for" or "worked on".
+- I can explain every line for five minutes, and someone could confirm it.
+- AI can tidy a sentence. What I claim, and how I sound, stay mine.
+
 ## Applying
 
 - Referral or conversation first, application second, within a few days. If the deadline is close, apply first and then write to someone.
@@ -42,6 +57,11 @@ If one is missing, have another conversation first.
 ## Proof I could build
 
 A small project that solves a problem my focus companies have, a talk, a published write-up, or volunteer work in the field. One at a time. Mine: [?]
+
+## Using a careers adviser or coach
+
+Bring a decision, not "what should I do?". Take the focus list, the resume and one thing I'm stuck on. Afterwards, tell Claude what was said, so the plan changes too.
+If my school gave me guides, they are in `inbox/4-career-guides/`. Where they disagree with this page, my school's rules win for anything the school runs.
 
 ## Weekly review, 30 minutes
 
@@ -55,3 +75,5 @@ Say "weekly review". What moved, what is stuck, what I learned, who moves up or 
 | First interviews, no second | The pitch or the stories | Practise with `/prep`. Ask for feedback |
 | Final rounds, no offer | One doubt that keeps coming back | Name it. Build proof against it |
 | Good conversations, nothing follows | My ask isn't clear | Name the role and the next step |
+
+One rejection, or a week of silence, proves nothing. Every three months, take an hour to test the big assumptions: the job, the places, the permits.

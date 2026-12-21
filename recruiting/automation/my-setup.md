@@ -4,6 +4,7 @@ Status: not set up
 
 | Setting | Value |
 |---|---|
+| AI tool, and what it can do here (files, Python, web, email, Sheets, browser, schedule) | [?] |
 | Python command that works here | [?] |
 | My time zone | [?] |
 | Tracker type | [?] (Google Sheet or local folder) |
@@ -15,6 +16,8 @@ Status: not set up
 | Cloud task: link, repository, date and result of the test | [?] |
 | Kits in the cloud: yes or no, link, repository, date and result of the test | [?] |
 | Application kits: days and time. Most kits in one run | [?] |
+| School careers site: address, may Claude read it, days and time | [?] (INSEAD: https://insead.12twenty.com) |
+| Event registration: "Ask me" or "Register for me" | Ask me |
 | Email address and phone to use on applications | [?] |
 | Shared background for outreach (schools, past employers, communities) | [?] |
 

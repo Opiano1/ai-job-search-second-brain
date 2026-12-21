@@ -36,6 +36,24 @@
   "how": "Say \"which job alerts should I set?\""
  },
  {
+  "key": "prep:calendar",
+  "what": "Put my recruiting dates in the playbook",
+  "who": "My school's or target employers' calendar",
+  "area": "Admin",
+  "days": 5,
+  "minutes": 20,
+  "how": "Drop the calendar in inbox/4-career-guides and say \"date my playbook\"."
+ },
+ {
+  "key": "prep:permits",
+  "what": "Check work permits for my places",
+  "who": "Official pages, then my school",
+  "area": "Admin",
+  "days": 7,
+  "minutes": 30,
+  "how": "Say \"what permits should I check?\" Confirm on the official page."
+ },
+ {
   "key": "prep:pitch",
   "what": "Finish and practise my pitch",
   "who": "30 and 60 seconds",
@@ -55,12 +73,12 @@
  },
  {
   "key": "prep:career",
-  "what": "Book a careers adviser, if I have access to one",
-  "who": "School, union or job centre",
+  "what": "Book my careers coach or adviser, if I have one",
+  "who": "School's careers team, union or job centre",
   "area": "Admin",
   "days": 12,
   "minutes": 10,
-  "how": "Bring my focus list and my resume."
+  "how": "Bring my focus list, my resume and one decision I am stuck on."
  },
  {
   "key": "prep:stories",
