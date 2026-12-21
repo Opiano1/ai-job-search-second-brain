@@ -165,7 +165,7 @@ Without this, resumes and letters are prepared by your computer in the evening, 
 ## For students
 
 **Your careers team's advice comes first.** Put your own copies of their guides in `inbox/4-career-guides`, then say: "read my career guides and fit my plan to them". The AI uses them for your resume format, your
-dates and your strategy. They stay on your computer. Don't upload them anywhere: they belong to your school. The advice inside this system is general and written from scratch. It doesn't replace theirs.
+dates and your strategy. They stay on your computer. Don't upload them anywhere: they belong to your school. The advice inside this system is general and in its own words. It doesn't replace theirs.
 
 **INSEAD's CareerGlobe.** The system can read new jobs and events there, score them for you and list the events worth your time.
 1. Sign in to CareerGlobe in Chrome yourself. The system never types your password.
