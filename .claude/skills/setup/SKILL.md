@@ -25,7 +25,7 @@ what you describe, ask what they see: don't guess.
 ## 2. Documents
 Ask them to copy files into the three folders, and wait for "done":
 - `inbox/1-resume/`: every version of their resume or CV, PDF or Word.
-- `inbox/2-writing/`: three to five things they wrote themselves.
+- `inbox/2-writing/`: three to five things they wrote themselves, past cover letters included.
 - `inbox/3-other/`: optional. LinkedIn profile as PDF, project list, companies they like, two or three postings that are exactly right.
 - `inbox/4-career-guides/`: optional. Guides, resume rules or a careers calendar from their school or adviser.
 Then list what you found and read all of it. If a file won't open, name it and ask for a PDF or pasted text.

@@ -1,20 +1,31 @@
 <div align="center">
 
-# Your job search, running while you sleep
+# Your AI recruiting assistant
 
-**It finds the jobs that fit you. It writes a resume and cover letter for each one. You decide what goes out.**
+**Finding jobs that match your interests, preparing your resume and tracking every application can be overwhelming. With AI, it shouldn't be.**
 
-<img src="docs/demo.gif" width="440" alt="Demo: a morning scan finds matching jobs, you mark the ones you want, a tailored resume and cover letter are prepared, and the application goes out after your yes">
+<img src="docs/demo.gif" width="440" alt="Demo: you share your target companies, roles and past resumes, a morning scan finds matching jobs, you pick from New Leads, the resume, letter and form are prepared, you submit or it submits with your permission, and every application is tracked by stage">
 
 *A demo with a made-up person and made-up companies. [Watch the video](docs/demo.mp4)*
 
 ### [⬇️ Download it](https://github.com/Opiano1/second-brain-template/archive/refs/heads/main.zip) &nbsp;·&nbsp; [📖 Setup guide](SETUP-GUIDE.md) &nbsp;·&nbsp; [🤖 Which AI tool?](OTHER-AI-TOOLS.md)
 
-Free and open. Any field. No coding.
+Free. Any field. No coding. Set it up with Claude, ChatGPT or another AI tool.
 
 </div>
 
 ---
+
+## How it works
+
+1. **You tell it about you.** Your target companies, the roles you want, your past resumes and cover letters, and anything else that matters, such as places and visas.
+2. **Every morning, it looks for jobs.** It goes through company career pages, job boards, your job alerts and INSEAD's CareerGlobe, and puts the matches in **New Leads**.
+3. **You pick.** Mark each one Submit, Apply or Skip.
+4. **It prepares everything.** A tailored resume, a cover letter and an answer for each question on the form.
+5. **You review and submit, or it submits for you** if you give it permission.
+6. **It tracks every application**, shows which stage each one is at, and tells you what to do next.
+
+The more you tell it, the better it gets, and you can improve it as you use it.
 
 ## What it does for you
 
@@ -67,6 +78,7 @@ Then open the folder in your AI tool and paste the prompt from `SETUP-PROMPT.md`
 
 ## At INSEAD?
 
+- **Made for recruiting from P3 onwards**, when classes, applications, events and coffee chats all land at once.
 - **CareerGlobe is built in.** It reads new jobs and events from your own signed-in browser, scores them and tells you which events are worth your time. You choose who registers.
 - **Bring your own careers guides.** Drop your copies into `inbox/4-career-guides` and your plan, resume format and dates follow them. The guides are not in this repository, and please don't upload them anywhere.
 - **It works alongside your coach.** The playbook tells you what to have ready before you book them.

@@ -84,7 +84,7 @@ documents, and is optional. If a screen looks different from what you read here,
 ### A5. Put your documents in
 Open the folder, then `inbox`:
 - `1-resume`: every version of your resume
-- `2-writing`: three to five things you wrote yourself
+- `2-writing`: past cover letters and other things you wrote yourself, three to five in all
 - `3-other`: optional. LinkedIn profile as PDF, companies you like, postings you would love
 - `4-career-guides`: optional. Guides, resume rules or a careers calendar from your school or adviser
 
