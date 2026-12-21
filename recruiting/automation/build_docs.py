@@ -99,6 +99,10 @@ if __name__=='__main__':
     R=json.load(open(src)) if kind=='resume' else from_md(src)
     bad=check(R,kind=='resume')
     if kind=='answers': bad=[b for b in bad if not b.startswith('open question')]
+    if kind=='letter':
+        L=[l.strip() for l in open(src).read().split('\n') if l.strip()]
+        if not any(l.startswith('Dear ') for l in L[:3]): bad.append('the letter must start with the date, then "Dear [Company] Hiring Team,"')
+        if not any(l.startswith('Sincerely') for l in L[-3:]): bad.append('the letter must end with "Sincerely," and my name')
     if bad: print('NOT BUILT. Fix these first:\n- '+'\n- '.join(bad)); sys.exit(1)
     n=build(R,out,title,kind!='resume',os.path.join(os.path.dirname(os.path.abspath(src)),'resume.md') if kind=='resume' else None)
     print(f'{n} page(s): {out}.pdf and .docx')
