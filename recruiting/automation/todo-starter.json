@@ -1,0 +1,101 @@
+[
+ {
+  "key": "prep:facts",
+  "what": "Read every line of my facts",
+  "who": "My CV",
+  "area": "Pitch and CV",
+  "days": 2,
+  "minutes": 30,
+  "how": "Open me/facts.md. Tell Claude what is wrong or missing."
+ },
+ {
+  "key": "prep:focus",
+  "what": "Confirm my focus companies",
+  "who": "4 to 6 in the first wave",
+  "area": "Networking",
+  "days": 3,
+  "minutes": 20,
+  "how": "Say \"build my focus list\". Then correct it."
+ },
+ {
+  "key": "prep:linkedin",
+  "what": "Make LinkedIn match my resume",
+  "who": "LinkedIn",
+  "area": "Pitch and CV",
+  "days": 7,
+  "minutes": 40,
+  "how": "Titles, dates, numbers, and a headline that says what I want. Say \"compare my LinkedIn with my resume\"."
+ },
+ {
+  "key": "prep:alerts",
+  "what": "Switch on my job alerts",
+  "who": "LinkedIn, Indeed, boards in my field",
+  "area": "Admin",
+  "days": 3,
+  "minutes": 20,
+  "how": "Say \"which job alerts should I set?\""
+ },
+ {
+  "key": "prep:pitch",
+  "what": "Finish and practise my pitch",
+  "who": "30 and 60 seconds",
+  "area": "Pitch and CV",
+  "days": 9,
+  "minutes": 45,
+  "how": "Open recruiting/pitch.md. Say it aloud five times, then record it."
+ },
+ {
+  "key": "prep:ten",
+  "what": "List ten people at focus companies",
+  "who": "Start with people I share something with",
+  "area": "Networking",
+  "days": 12,
+  "minutes": 45,
+  "how": "Say \"find alumni at [company]\", one company at a time."
+ },
+ {
+  "key": "prep:career",
+  "what": "Book a careers adviser, if I have access to one",
+  "who": "School, union or job centre",
+  "area": "Admin",
+  "days": 12,
+  "minutes": 10,
+  "how": "Bring my focus list and my resume."
+ },
+ {
+  "key": "prep:stories",
+  "what": "Prepare three interview stories",
+  "who": "A success, a conflict, a failure",
+  "area": "Pitch and CV",
+  "days": 18,
+  "minutes": 60,
+  "how": "Say \"/stories\"."
+ },
+ {
+  "key": "prep:chats",
+  "what": "Have three coffee chats",
+  "who": "Focus companies",
+  "area": "Networking",
+  "days": 28,
+  "minutes": 60,
+  "how": "Guide: recruiting/coffee-chat.md. Tick after the third."
+ },
+ {
+  "key": "prep:proof",
+  "what": "Choose one new piece of proof to build",
+  "who": "A project, a talk, a write-up",
+  "area": "Pitch and CV",
+  "days": 28,
+  "minutes": 20,
+  "how": "Ideas in recruiting/strategy.md."
+ },
+ {
+  "key": "prep:audit",
+  "what": "Review my whole plan",
+  "who": "Strategy",
+  "area": "Pitch and CV",
+  "days": 60,
+  "minutes": 60,
+  "how": "Say \"review my job search strategy\"."
+ }
+]

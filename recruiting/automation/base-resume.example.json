@@ -1,0 +1,52 @@
+[
+ [
+  "H",
+  "Professional Summary"
+ ],
+ [
+  "T",
+  "One or two sentences, each claim tagged [F1] [F2]."
+ ],
+ [
+  "H",
+  "Work Experience"
+ ],
+ [
+  "O",
+  "COMPANY NAME",
+  "City, Country",
+  "What the company does"
+ ],
+ [
+  "R",
+  "Job title [F3]",
+  "Jan 2024 - Present"
+ ],
+ [
+  "B",
+  "What you did and **the result in bold** [F4]"
+ ],
+ [
+  "H",
+  "Education"
+ ],
+ [
+  "O",
+  "SCHOOL NAME",
+  "City, Country",
+  ""
+ ],
+ [
+  "R",
+  "Degree [F5]",
+  "2018 - 2021"
+ ],
+ [
+  "H",
+  "Skills"
+ ],
+ [
+  "T",
+  "**Tools:** one, two, three [F6]"
+ ]
+]

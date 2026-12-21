@@ -1,0 +1,56 @@
+{
+ "_help": "Plain words match whole words, in any letter case. End a word with * to match its beginnings (recruit* also finds recruiter). Anything with \\ ( or [ in it is read as a regular expression.",
+ "_order": "A title is checked in this order: exclude, high, medium, low. 'low' counts only at companies in companies.psv.",
+ "max_per_day": 25,
+ "max_per_company": 4,
+ "max_from_boards": 12,
+ "days": 30,
+ "titles": {
+  "exclude": [],
+  "high": [],
+  "medium": [],
+  "low": []
+ },
+ "rules": [],
+ "show_first": [],
+ "places": [],
+ "_places_example": [
+  {
+   "name": "First choice",
+   "match": [
+    "germany",
+    "berlin",
+    "munich"
+   ]
+  },
+  {
+   "name": "Second choice",
+   "match": [
+    "new york",
+    "boston"
+   ],
+   "in_united_states": true
+  }
+ ],
+ "united_states_rank": null,
+ "remote_rank": null,
+ "low_score_max_rank": 4,
+ "my_languages": [
+  "english"
+ ],
+ "searches": [],
+ "extra_boards": [],
+ "_extra_boards_example": ["Name of a job board for my field, its-address.org"],
+ "clera_countries": [],
+ "boards": {
+  "clera": false,
+  "techeurope": false,
+  "remoteok": true,
+  "remotive": true,
+  "arbeitnow": true,
+  "himalayas": true,
+  "jobicy": true,
+  "weworkremotely": true,
+  "hackernews": false
+ }
+}
