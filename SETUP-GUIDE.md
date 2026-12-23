@@ -75,8 +75,8 @@ documents, and is optional. If a screen looks different from what you read here,
 3. Click the extension's icon and sign in with the same Claude account.
 
 ### A4. Download this system
-1. On the [repository page](https://github.com/Opiano1/second-brain-template), click the green **Code** button, then **Download ZIP**. You don't need a GitHub account for this.
-2. Open the ZIP. You get a folder called `second-brain-template-main`.
+1. On the [repository page](https://github.com/Opiano1/ai-job-search-second-brain), click the green **Code** button, then **Download ZIP**. You don't need a GitHub account for this.
+2. Open the ZIP. You get a folder called `ai-job-search-second-brain-main`.
 3. Move it somewhere permanent, such as **Documents**, and rename it, for example to `job-search`.
 
 ⚠️ Don't leave it in Downloads: the daily jobs need it to stay in one place.

@@ -8,7 +8,7 @@
 
 *A demo with a made-up person and made-up companies. [Watch the video](docs/demo.mp4)*
 
-### [⬇️ Download it](https://github.com/Opiano1/second-brain-template/archive/refs/heads/main.zip) &nbsp;·&nbsp; [📖 Setup guide](SETUP-GUIDE.md) &nbsp;·&nbsp; [🤖 Which AI tool?](OTHER-AI-TOOLS.md)
+### [⬇️ Download it](https://github.com/Opiano1/ai-job-search-second-brain/archive/refs/heads/main.zip) &nbsp;·&nbsp; [📖 Setup guide](SETUP-GUIDE.md) &nbsp;·&nbsp; [🤖 Which AI tool?](OTHER-AI-TOOLS.md)
 
 Free. Any field. No coding. Set it up with Claude, ChatGPT or another AI tool.
 
@@ -40,7 +40,7 @@ The more you tell it, the better it gets, and you can improve it as you use it.
 
 ## Start here
 
-1. **[Download the folder](https://github.com/Opiano1/second-brain-template/archive/refs/heads/main.zip)** and open the ZIP. You don't need a GitHub account.
+1. **[Download the folder](https://github.com/Opiano1/ai-job-search-second-brain/archive/refs/heads/main.zip)** and open the ZIP. You don't need a GitHub account.
 2. Double-click **`START-HERE.html`** inside it. It walks you through every step, with nothing assumed.
 3. Put your resume in the folder, open it in your AI app, and paste one prompt. It asks you questions and builds the rest.
 
@@ -49,7 +49,7 @@ Prefer to read it all first? The **[setup guide](SETUP-GUIDE.md)** explains ever
 <details><summary>I know Git</summary>
 
 ```bash
-git clone https://github.com/Opiano1/second-brain-template.git job-search
+git clone https://github.com/Opiano1/ai-job-search-second-brain.git job-search
 ```
 
 Then open the folder in your AI tool and paste the prompt from `SETUP-PROMPT.md`. Never push your filled-in copy to a public repository.
