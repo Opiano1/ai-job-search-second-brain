@@ -27,9 +27,10 @@ step whose permission is "no". If a step fails, carry on and say so in the summa
    **Reddit** comes in as F5Bot emails. Keep only posts from someone hiring. Company is the employer named, or
    "Not named (r/[subreddit])". Source "Reddit". Don't open reddit.com or a copy of it. No place given: list it in the summary only.
 
-3. **Companies without a feed.** From Target Companies, every "Actively Hiring" one whose Notes don't say "Job feed", plus the 8 "Monitoring" ones with
+3. **Companies the scan can't read.** From Target Companies, every "Actively Hiring" one whose Notes say neither "Job feed" nor "Careers page read", or say
+   "Careers page not readable", plus the 8 "Monitoring" ones with
    the oldest Last Checked Date. Search the web once for each. Keep a role only if the result is a live posting on the company's own site or
-   job board. Then check each board in `extra_boards` with one search, and do one search for a different entry in `searches` each day. Add them to the same file.
+   job board. Then check each board in `extra_boards` that has no address with one search, and do one search for a different entry in `searches` each day. Add them to the same file.
 
    **School careers site.** If `my-setup.md` has one that Claude may read and this run is on my computer, do the jobs part of `recruiting/automation/school-careers.md` now, and its events part after
    step 8. Not signed in: say so and go on.
@@ -43,6 +44,7 @@ step whose permission is "no". If a step fails, carry on and say so in the summa
 
 7. **Target Companies.** Set Last Checked Date for every company checked. Change "Monitoring" to "Actively Hiring" when a matching role was
    found. Never change "Paused".
+   The scan reads every company with a feed or careers page address in `companies.psv`; its output lists what it could not read in `not_read_search_by_hand`. For each company there, add "Careers page not readable [date]" to its Notes in Target Companies, so the next run searches it by name. Name those companies and boards in the summary, and suggest a better address ("add a company").
 
 8. **Weekly Summary.** One row per Monday. Add today's count to New Leads Found.
 

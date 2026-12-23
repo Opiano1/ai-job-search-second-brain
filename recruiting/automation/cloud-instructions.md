@@ -58,10 +58,10 @@ Status is New, Submit, Apply or Skip.
    F5Bot emails are Reddit posts: keep only someone hiring. Company is the employer named, or "Not named (r/[subreddit])". Source "Reddit".
    A post with no place goes in the email, not the tracker.
 
-4. **Companies without a feed.** In Target Companies, take the rows whose Notes don't say "Job feed": **every** "Actively Hiring" one, **and** the
-   8 "Monitoring" ones with the oldest Last Checked Date (blank is oldest). Skip "Paused". One web search each:
+4. **Companies the scan can't read.** In Target Companies, take the rows whose Notes say neither "Job feed" nor "Careers page read", or say "Careers page not readable":
+   **every** "Actively Hiring" one, **and** the 8 "Monitoring" ones with the oldest Last Checked Date (blank is oldest). Skip "Paused". One web search each:
    "[company] careers [target role] [place]". Keep a role only if the result is a live posting on the company's own site or job board.
-   Add it to `/tmp/extra.json`, source "Career page scan". Then one search for each board in `extra_boards`, and one for a different entry in
+   Add it to `/tmp/extra.json`, source "Career page scan". Then one search for each board in `extra_boards` that has no address, and one for a different entry in
    `searches` in `config.json` each day. Source "Job board".
 
 5. **Roles already known.** Write `/tmp/known.json`: a list of `["Company","Role title","link"]` for every row in New Leads, Pipeline and Dismissed.
@@ -76,7 +76,7 @@ Status is New, Submit, Apply or Skip.
    ascending. Read the tab back and count the rows with a command, not by eye.
 
 8. **Target Companies.** Set Last Checked Date to today for every company checked: those in `feed_companies_checked` and the ones you searched. Change
-   "Monitoring" to "Actively Hiring" when a matching role was found. Never change "Paused".
+   "Monitoring" to "Actively Hiring" when a matching role was found. Never change "Paused". The scan reads every company with a feed or careers page address in `companies.psv`; its output lists what it could not read in `not_read_search_by_hand`. For each company there, add "Careers page not readable [date]" to its Notes in Target Companies, so the next run searches it by name. Name those companies and boards in the summary, and suggest a better address ("add a company").
 
 9. **Weekly Summary.** One row per Monday. Add today's count to New Leads Found. For a new week, add a row and copy the formula in column C.
 

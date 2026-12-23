@@ -21,3 +21,21 @@ extra=[x for x in os.listdir(OUT) if x not in NAMES and not x.startswith(('.','_
 if extra: bad.append('other files are in cloud-scan/: '+', '.join(extra))
 if bad: print('DO NOT UPLOAD YET:\n- '+'\n- '.join(bad)); sys.exit(1)
 print('Ready to upload, nothing personal found. Seven files in '+OUT+':\n'+'\n'.join('- '+n for n in NAMES))
+# the websites the cloud environment must allow, worked out from this person's own boards, companies and extra boards
+import urllib.parse
+cfg=json.loads(read(P('config.json'))); host=lambda u:urllib.parse.urlparse(u if u.startswith('http') else 'https://'+u).netloc
+API={'greenhouse':'boards-api.greenhouse.io','ashby':'api.ashbyhq.com','lever':'api.lever.co','smartrecruiters':'api.smartrecruiters.com','workable':'apply.workable.com'}
+BRD={'clera':'www.getclera.com','remotive':'remotive.com','remoteok':'remoteok.com','arbeitnow':'www.arbeitnow.com','himalayas':'himalayas.app','jobicy':'jobicy.com',
+ 'weworkremotely':'weworkremotely.com','hackernews':'hn.algolia.com','techeurope':'jobs.techeurope.io','forwarddeployed':'www.forwarddeployed.fun','unemploymentcenter':'unemployment.center'}
+dom=['docs.google.com']+[d for b,d in BRD.items() if cfg['boards'].get(b)]
+for l in read(P('companies.psv')).splitlines():
+    c=l.split('|')
+    if len(c)<7 or not c[6].strip(): continue
+    k,_,v=c[6].strip().partition(':')
+    dom.append(API[k] if k in API else f'{v}.recruitee.com' if k=='recruitee' else host(v) if k=='workday' else host(c[6].strip()))
+for b in cfg.get('extra_boards',[]):
+    u=b.get('url') if isinstance(b,dict) else (re.search(r'(https?://\S+|[\w-]+(?:\.[\w-]+)+(?:/\S*)?)',str(b).partition(',')[2] or str(b)) or [None])[0]
+    if u: dom.append(host(u))
+dom=list(dict.fromkeys(d for d in dom if d))
+open(P('allowed-domains.txt'),'w',encoding='utf-8').write('\n'.join(dom)+'\n')
+print('\nPaste these into Allowed domains in the cloud environment (also saved in allowed-domains.txt):\n'+'\n'.join(dom))

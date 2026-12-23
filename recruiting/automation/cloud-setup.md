@@ -10,13 +10,15 @@ facts, contacts, applications, email address and tracker link stay out. `make_cl
 ## Your part (Claude goes through it with you, one step at a time)
 
 1. **Make the folder.** Claude runs `make_cloud.py`. It fills `cloud-scan/` with seven files and says "Ready to upload". Look through them.
-2. **Make a private repository.** On github.com, sign in or create an account, choose New repository, name it `job-scan`, choose **Private**, create it.
+2. **Make a private repository.** No GitHub account yet? `SETUP-GUIDE.md`, Part B1, takes you through it, one click at a time. Then on github.com, click **+** at the
+   top right, **New repository**, name it `job-scan`, choose **Private**, and click **Create repository**.
 3. **Upload.** On the new repository's page choose "uploading an existing file", drag in the seven files (not the folder itself), and commit. Check that
    the page says Private.
 4. **Connect GitHub to Claude** at claude.ai/code. Give it access to `job-scan` only, not every repository.
 5. **Make an environment.** On claude.ai/code, stay on the new session screen and don't send a message. Open the environment menu, the first control in the row
    under the message box, and choose **New environment**. Name it `job-scan`. Under Network access choose **Limited**. Leave
-   "Allow package managers" ticked and paste this into Allowed domains:
+   "Allow package managers" ticked and paste into Allowed domains the list `make_cloud.py` printed in step 1 (also in
+   `recruiting/automation/allowed-domains.txt`). It is built from your own boards, companies and careers pages. It looks like this:
 
 ```
 docs.google.com
@@ -64,7 +66,8 @@ unemployment.center
 
 ## Good to know
 
-- After changing job titles or companies, run `make_cloud.py` again and upload the changed file to GitHub.
+- After changing job titles, companies or boards, run `make_cloud.py` again, upload the changed files to GitHub, and add any new website it lists to
+  Allowed domains. Claude does the first part and tells you exactly what to drag and paste.
 - The tracker can stay private: the scan reads it through your own Google Sheets connection.
 - The Gmail connection can technically read and send any email. The limits come from the instructions, not from a lock.
 - To stop it, pause the task on claude.ai. To remove everything, delete the task, then the repository.

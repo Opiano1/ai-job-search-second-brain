@@ -6,6 +6,19 @@ description: On-demand recruiting workflows on the tracker. Use for "prepare app
 Read `recruiting/automation/my-setup.md` and `recruiting/automation/README.md` first: the tracker, its columns and the safety rules. **Every workflow here ends with the README's To dos sync**, so my list is always current. If more than one
 Pipeline row matches a company, ask which one.
 
+## "Add a company: [name] [careers page link]", "add a job board: [name] [link]", "remove [company]", "show my companies and boards"
+For anyone, with no technical words. They can paste a link, a list, or a screenshot of a list.
+1. **Company.** Run `recruiting/automation/find_feeds.py "Name=link"` (or the name alone). Show the two sample jobs and ask if it's the right company.
+   Ask the tier (1 is best) and target roles, or suggest them. Add one line to `companies.psv` and one row to Target Companies, with "Job feed" or
+   "Careers page read" in Notes, or nothing if it couldn't be read (the morning job then searches it by name). Already there: say so and offer to update it.
+2. **Job board.** Run `find_feeds.py` with the link. Ask where its jobs are if it doesn't say. Add `"Name, address, place"` to `extra_boards` in `config.json`.
+   Say whether the scan reads it directly or searches it by name, and suggest switching on its email alerts.
+3. **Remove.** Take the line out of `companies.psv` or `extra_boards`, and set the company to "Paused" in Target Companies. Never delete rows in Pipeline.
+4. **Show.** A short table: companies by tier with how each is read (feed, careers page, searched by name), then boards (built-in ones switched on,
+   and theirs).
+5. **If the scan runs in the cloud** (`my-setup.md`), run `make_cloud.py`, then tell them which files changed and which new websites to add to Allowed
+   domains, step by step as in `recruiting/automation/cloud-setup.md`. Until they do, the change works only on this computer.
+
 ## "Add this job" (a link, a screenshot or pasted text, from anywhere, Reddit included)
 1. Take company, title, place and link from what I gave. Open the link if it's a company or job board page. For Reddit, use only
    what I pasted. Ask for anything missing.

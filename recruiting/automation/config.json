@@ -51,8 +51,10 @@
  "_unemployment_center_roles_help": "Role keys from unemployment.center/llms.txt, such as \"forward-deployed\", \"product-manager\", \"data-scientist\" or \"solutions-engineer\". Each one is read once a day, newest 50, on top of searches.",
  "extra_boards": [],
  "_extra_boards_example": [
-  "Name of a job board for my field, its-address.org"
+  "Name of a job board for my field, https://its-address.org/jobs, Country or city its jobs are in",
+  "A board with an RSS feed, https://example-board.org/jobs.rss, Remote"
  ],
+ "_extra_boards_help": "Your own job boards: name, address, place. The scan reads a board itself when it has an RSS feed or a page of job listings; otherwise the morning job searches it by name. Run find_feeds.py with the address to see which.",
  "clera_countries": [],
  "boards": {
   "clera": false,

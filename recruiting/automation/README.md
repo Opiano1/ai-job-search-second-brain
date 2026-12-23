@@ -103,10 +103,14 @@ Run at the start of both daily jobs.
 
 ## Files
 
-- `config.json`: what to look for: titles, places, languages, searches, boards, and extra boards for my field. Change it here, not in `scan.py`.
+- `config.json`: what to look for: titles, places, languages, searches, boards, and my own job boards in `extra_boards` (`"Name, address, place"`).
+  The scan reads a board directly when it has an RSS feed or a page of job listings; the rest are searched by name. Change it here, not in `scan.py`.
 - `companies.psv`: one company per line, seven parts split by `|`: name, type, tier (1 is best), industry, market, target
-  roles, then `greenhouse:name`, `ashby:name`, `lever:name`, `smartrecruiters:name` or a careers page address.
-- `find_feeds.py "Company"`: finds that feed name.
+  roles, then how to read its jobs: `greenhouse:name`, `ashby:name`, `lever:name`, `smartrecruiters:name`, `workable:name`, `recruitee:name`,
+  `workday:https://...` (its careers site), any careers page address, or blank (searched by name). A careers page is read for the listings it
+  publishes for search engines, or else for links that match my job titles, and only if its robots.txt allows it.
+- `find_feeds.py "Company" "Company=https://careers page" https://board`: works out the right seventh part from a name or a link, with two sample jobs.
+- `make_cloud.py`: makes the folder for the cloud scan, checks nothing personal is in it, and lists the websites the cloud must be allowed to reach.
 - `scan.py`: reads the feeds and boards, scores, removes duplicates, checks each posting for language, visa and years. It adds only roles posted
   in the last `fresh_hours` (72 by default, counted by posting date). One exception, `older_if_few_applicants`: a High role up to 30 days old stays when
   an alert or posting says 50 people or fewer applied ("Be an early applicant" counts as 0). Most feeds give no applicant count, so their older

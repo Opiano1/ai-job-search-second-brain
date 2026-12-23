@@ -123,16 +123,27 @@ Open `me/facts.md` and read every line. Everything it writes about you is built 
 
 Your computer can be off. About twenty minutes, once. Say to Claude: **"move my morning scan to the cloud"**. It goes through these steps with you.
 
-### B1. Make a GitHub account
-Go to [github.com/signup](https://github.com/signup). Choose the **Free** plan. Confirm your email.
+### B1. Make a GitHub account (skip if you have one)
+*What is GitHub?* A free website that keeps folders of files online. A **repository** is one folder there. **Private** means only you, and the apps
+you allow, can see it. You don't need to code, and you'll only use it to drag in a few files once.
 
-*What is GitHub?* A place to keep files online. A **repository** is one folder there. **Private** means only you, and the apps you allow, can see it.
+Don't want a GitHub account? Skip Part B. Everything still works, on your computer, when it's awake.
+
+1. Go to [github.com/signup](https://github.com/signup).
+2. Type your email address, a password you choose, and a username (any name, such as `firstname-jobsearch`). You type these yourself: Claude never does.
+3. Solve the puzzle GitHub shows, if any. Click **Create account**.
+4. GitHub emails you a code. Type it on the page.
+5. If it asks about your team or interests, click **Skip personalization**, or pick anything. Choose the **Free** plan if it asks.
+6. Recommended: turn on two-step sign-in (your picture at the top right, **Settings**, **Password and authentication**). It protects your files.
+
+✅ *Check:* you see your GitHub home page with your username at the top right.
 
 ### B2. Make the private folder `job-scan`
 1. On github.com, click **+** at the top right, then **New repository**.
 2. Repository name: `job-scan`. Choose **Private**. Click **Create repository**.
 3. Claude makes the folder `recruiting/automation/cloud-scan` on your computer and checks that nothing personal is in it.
-4. On the new page, click **uploading an existing file**. Drag in the seven files from that folder, not the folder itself. Click **Commit changes**.
+4. On the new page, click **uploading an existing file**. Open the folder on your computer (Claude tells you where it is), select the seven files
+   inside it, not the folder itself, and drag them onto the page. Click **Commit changes** at the bottom. ("Commit" just means save.)
 
 ✅ *Check:* the page says **Private** next to the name.
 
@@ -141,7 +152,9 @@ Go to [github.com/signup](https://github.com/signup). Choose the **Free** plan. 
 2. Choose **Only select repositories** and pick `job-scan`.
 
 ### B4. Make a safe environment
-Follow "Your part", step 5, in `recruiting/automation/cloud-setup.md`. It has the exact list of websites to paste. The scan can then reach only those job sites.
+Follow "Your part", step 5, in `recruiting/automation/cloud-setup.md`. Claude gives you the exact list of websites to paste: the job boards you
+switched on, and the careers pages of your own companies. The scan can then reach only those sites. When you add a company later, Claude tells you
+which website to add to the list.
 
 ### B5. Tell Claude
 Say: "the job-scan repository is ready", and paste its link. Claude shows you the task, creates it after your yes, tests it once and tells you what it checked.

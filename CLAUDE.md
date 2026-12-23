@@ -52,6 +52,7 @@ I decide what goes out. If `recruiting/automation/my-setup.md` says "not set up"
 | "prepare application material for this role: [link]" | The same for a role I found myself, right away |
 | "submit my marked roles" | Shows the list, asks once, then sends them |
 | "add this job" | Adds a role from a link, a screenshot or pasted text |
+| "add a company: [name] [careers page link]", "add a job board: [name] [link]" | Checks it can be read, then adds it to the daily scan. "show my companies and boards" lists them |
 | "submitted [company]" | Saves what I sent and starts the follow-up clock |
 | "update [company] to [stage]" | Moves it on and sets the next step |
 | "prep me for [company]" | Interview brief. `/prep [company]` is a mock interview |

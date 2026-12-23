@@ -56,6 +56,9 @@ Skip what the documents already answer, but say what you found and let them corr
   "good enough"? Which similar-sounding titles are wrong?
 - **Level.** Years of experience, people managed, full time, part time, contract or internship, start date.
 - **Industries and companies.** Favourites, dream companies, ones to avoid, size.
+- **Where they already look.** Ask for anything they already have: a list of target companies (a file in `inbox/3-other/`, a spreadsheet,
+  or pasted), careers page links, job boards and newsletters they use, recruiters, professional bodies. Take all of it. Nothing of theirs is
+  left out without asking. If they have nothing, say that's fine: you will suggest a list in steps 6 and 7.
 - **Places.** In order. Remote or not, relocation, anywhere they won't go.
 - **Work permits.** Citizenship and permits for each country. Record only what they say. They can skip it.
 - **Languages** and honest level.
@@ -88,23 +91,37 @@ Fill `recruiting/automation/config.json`. Keep valid JSON, then load it once wit
 - `searches`: four to six short phrases for their jobs.
 - `fresh_hours` and `older_if_few_applicants`: how new a role must be (72 hours by default), and the exception for older good roles with few
   applicants. Ask if they want it looser, for example 168 hours in a quiet field.
+- **Job boards: theirs first, then yours.** Ask which job boards they use or trust for their field and country, with each address. Put them in
+  `extra_boards` as `"Name, address, place"` (place is where its jobs are, for boards that don't say). The scan reads a board directly when it has an
+  RSS feed or a page of job listings; otherwise the morning job searches it by name and reads its alert emails. Run `find_feeds.py` with the
+  address to see which (it says "an RSS feed", "job listings" or "links only").
+- Then show the built-in boards below in a plain table: what each covers, and whether you'd switch it on for them, and why. Say plainly that most of them
+  lean towards technology and remote work, and that for other fields their own boards and alerts will matter more. They choose. Then search the
+  web for two to five more boards for their field and country (professional bodies, government or sector boards, unions, school job boards),
+  check each one opens, and offer them the same way.
 - `boards`: Arbeitnow is mostly Germany, the UK and the Netherlands. Himalayas, Remotive, Remote OK, Jobicy and We Work Remotely are remote
   roles. Hacker News and TechEurope are technology only. Unemployment Center (unemployment.center) is every field, worldwide, read through its public
   API with `searches`; for extra categories, put its role keys (from unemployment.center/llms.txt) in `unemployment_center_roles`. Forward Deployed
   (forwarddeployed.fun) is forward deployed and deployment roles only: switch it on only for those. Clera is technology and start-ups: if on, set `clera_countries` to
   two-letter codes such as "FR". Switch off what doesn't fit.
-- Search the web for two to five job boards specific to their field and country: professional bodies, government or sector
-  boards. Put the good ones, name and address, in `extra_boards`. The morning job checks them by web search and reads their alert emails.
 
 ## 7. Target companies
-- Suggest 20 to 40 that hire for these jobs in these places, in tiers, 1 the best. Search the web to check, and give one honest reason for
-  each from `me/`. They add, remove and approve.
-- Run `find_feeds.py` with the names, ten at a time. Check that the sample jobs fit the company: a short name can be someone else's.
+- **Their list first.** Every company they gave in step 4 goes in, even one you would rank low. Ask for the tier (1 is best) and target roles for each,
+  or suggest them and let them correct.
+- **Careers pages.** For each company, ask for the careers page link if they have it, or find it (the company's own site, not a job board).
+  Run `find_feeds.py` ten at a time, with `"Company=https://their careers page"` where you have a link and the name alone where you don't. It recognises
+  Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee and Workday, and otherwise reads the page itself. Check the sample jobs fit the
+  company: a short name can be someone else's. No feed and no page that opens: leave the address blank, and the morning job searches it by name.
+- **Then your suggestions.** Suggest 10 to 30 more that hire for these jobs in these places, in tiers. Search the web to check, and give one honest
+  reason for each from `me/`. They add, remove and approve. Theirs and yours are treated the same from then on.
+- Tell them they can change this any time, in plain words: "add a company: [name] [careers page link]", "add a job board: [name] [link]",
+  "remove [company]", "show my companies and boards".
 - **Focus list.** Then do "build my focus list" from `/tracker`: 10 to 15 companies, 4 to 6 as first wave. Explain why in one line: depth beats volume. Fill `recruiting/strategy.md`
   with them now or later, two questions at a time.
 - **Playbook.** Read `recruiting/playbook.md`, say which stage they are in and why, and fill in "My dates" from their start date and what they told you. Dates you suggest are marked "suggested". Dates from
   their school carry the source.
-- Write `companies.psv`. For the rest, use the careers page address, opened once to check it works.
+- Write `companies.psv`: the seventh part is what `find_feeds.py` printed (a feed such as `workday:https://...`, or the careers page address), or blank.
+  In Target Companies, write "Job feed" in Notes for a feed and "Careers page read" for a page that gave roles in the test scan.
 
 ## 8. Tracker
 Ask: **your own Google Drive folder, or a folder on this computer?**
@@ -134,7 +151,8 @@ Contacts with people they already know who could help. Add this week's row to We
 - Fill `standard-answers.md` with them, three questions at a time. Mark "approved [date]" only what they confirm.
 
 ## 10. Test scan
-- Run `scan.py`. Show the ten best roles, and how many came from feeds and boards. Ask which are wrong and why, fix `config.json`, and run
+- Run `scan.py`. Show the ten best roles, and how many came from feeds, careers pages (`careers_pages_read`) and boards. For anything in
+  `not_read_search_by_hand`, say so and try another address with `find_feeds.py`, or leave it for the morning job to search by name. Ask which are wrong and why, fix `config.json`, and run
   it again until most of the list is worth reading. Nothing found usually means the titles are too narrow: add synonyms.
 - Put the roles in New Leads as `/leads` describes, then run `scan.py --commit`. Test the cleanup with one role they mark Skip.
 - Offer to build one full kit now for the role they like most, so they see the result.

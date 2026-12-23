@@ -2,7 +2,7 @@
 
 | When | What happens by itself | What you do |
 |---|---|---|
-| Morning, on the days you chose | The scan reads your job alert emails, your target companies' job feeds and open job boards. It scores the roles, drops ones you've seen, adds the rest to **New Leads** and sends you a summary | Nothing |
+| Morning, on the days you chose | The scan reads your job alert emails, your target companies' job feeds and careers pages, the job boards you chose, and open job boards. It scores the roles, drops ones you've seen, adds the rest to **New Leads** and sends you a summary | Nothing |
 | Any time before the kits run | | Open the tracker. Set each new role to **Submit**, **Apply** or **Skip**. About 10 minutes |
 | Later the same day | The kits job moves your choices along and prepares a resume, a cover letter and form answers for each Submit and Apply role | Nothing |
 | After the kits run | It shows the list of Submit roles that are ready | Answer yes, or name the ones to leave out. Fill in anything marked [?]. Review and send the Apply roles yourself |

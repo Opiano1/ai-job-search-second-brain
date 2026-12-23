@@ -9,7 +9,9 @@
                      ["Company","Role title","link"] in JSON, a saved read of a tracker tab, or a tracker CSV file
   scan.py --sheet ID the same, straight from the Google Sheet. Works only if anyone with the link can view it
 --known and --sheet are for the cloud, where nothing is saved between runs and the tracker is the memory.
-What to look for is in config.json; companies are in companies.psv.
+What to look for is in config.json; companies are in companies.psv. A company's feed can be greenhouse:, ashby:, lever:,
+smartrecruiters:, workable: or recruitee: with its board name, workday: with its careers site address, or any careers page address.
+Boards in extra_boards with an address are read too: an RSS feed, a page with job listings, or links that match the job titles.
 Run --commit only after the rows are in the sheet."""
 import csv,json,re,sys,os,html,time,datetime as dt,urllib.request,urllib.parse,concurrent.futures as cf
 import io
@@ -77,6 +79,78 @@ def techeurope():
     with cf.ThreadPoolExecutor(6) as ex: return [j for j in ex.map(te_job,us) if j]
 
 
+def post(u,data):
+    r=urllib.request.Request(u,data=json.dumps(data).encode(),headers={"User-Agent":"Mozilla/5.0","Content-Type":"application/json","Accept":"application/json"})
+    return json.loads(urllib.request.urlopen(r,timeout=25).read().decode('utf-8','replace'))
+def workday(u):
+    """a Workday careers site, such as https://company.wd5.myworkdayjobs.com/External: the newest 20 roles for each search"""
+    p=urllib.parse.urlparse(u); host=p.netloc; site=[x for x in p.path.split('/') if x and not re.fullmatch(r'[a-z]{2}-[A-Z]{2}',x)][0]
+    api=f"https://{host}/wday/cxs/{host.split('.')[0]}/{site}"; o=[]; today=dt.date.today()
+    for q in C['searches'] or ['']:
+        for j in post(api+'/jobs',{"appliedFacets":{},"limit":20,"offset":0,"searchText":q}).get('jobPostings',[]):
+            l=j.get('locationsText') or ''
+            if re.fullmatch(r'\d+ Locations',l): l=j['externalPath'].split('/')[2].replace('-',' ')   # "2 Locations": the first one is in the link
+            s=(j.get('postedOn') or '').lower(); n=0 if 'today' in s else 1 if 'yesterday' in s else int((re.search(r'(\d+)',s) or [0,31])[1])+(1 if '+' in s else 0)
+            o.append((j['title'],l,f"https://{host}/{site}{j['externalPath']}",f"https://{host}/{site}{j['externalPath']}",(today-dt.timedelta(n)).isoformat(),'wdjson:'+api+j['externalPath']))
+    return o
+def workable(s):
+    return [(j['title'],', '.join(x for x in (j.get('city'),j.get('country')) if x)+(' (remote)' if j.get('telecommuting') else ''),j['url'],j['url'],(j.get('published_on') or '')[:10],'') for j in get(f"https://apply.workable.com/api/v1/widget/accounts/{s}")['jobs']]
+def recruitee(s):
+    return [(j['title'],(j.get('location') or '')+(' (remote)' if j.get('remote') else ''),j['careers_url'],j['careers_url'],(j.get('published_at') or '')[:10],'text:'+(j.get('description') or '')) for j in get(f"https://{s}.recruitee.com/api/offers/")['offers']]
+ROBOTS={}
+def allowed(u):
+    """follow the site's robots.txt, as a polite reader should"""
+    import urllib.robotparser
+    o='{0.scheme}://{0.netloc}'.format(urllib.parse.urlparse(u))
+    if o not in ROBOTS:
+        r=urllib.robotparser.RobotFileParser()
+        try: r.parse(raw(o+'/robots.txt',10).splitlines())
+        except Exception: r=None
+        ROBOTS[o]=r
+    return ROBOTS[o] is None or ROBOTS[o].can_fetch('*',u)
+def page(u):
+    """any careers page or job board page. Reads, in this order: an RSS or Atom feed; the job listings a page publishes for search
+    engines (schema.org JobPosting); or, failing both, links whose text matches my job titles (no date or place: the company's market is used).
+    Each returns (title, location, link, apply link, posted date, detail, company, visa)"""
+    if not allowed(u): raise PermissionError('robots.txt asks not to read it')
+    s=raw(u); o=[]; f=lambda x:html.unescape(re.sub(r'<[^>]+>|<!\[CDATA\[|\]\]>','',x or '')).strip()
+    if re.match(r'\s*(<\?xml[^>]*>\s*)?<(rss|feed)\b',s):
+        for x in re.findall(r'<(?:item|entry)\b.*?</(?:item|entry)>',s,re.S):
+            g=lambda k:(re.search(rf'<{k}\b[^>]*>(.*?)</{k}>',x,re.S) or [0,''])[1]
+            l=g('link') or (re.search(r'<link[^>]+href="([^"]+)"',x) or [0,''])[1]; d=g('pubDate') or g('published') or g('updated')
+            try: d=dt.datetime.strptime(d.strip()[5:16],'%d %b %Y').date().isoformat() if ',' in d[:5] else d.strip()[:10]
+            except Exception: d=''
+            n,co=f(g('title')),''
+            m=re.match(r'([^:]{2,60}):\s+(.+)',n)   # many boards write "Company: Title"
+            if m: co,n=m[1],m[2]
+            o.append((n,f(g('location') or g('region') or g('country')),f(l),f(l),d,'text:'+f(g('description') or g('content') or g('summary')),co,'Unknown'))
+        return o
+    def walk(x):
+        if isinstance(x,list):
+            for y in x: yield from walk(y)
+        elif isinstance(x,dict):
+            if x.get('@type')=='JobPosting' or 'JobPosting' in (x.get('@type') or []): yield x
+            for k in ('@graph','itemListElement','item'):
+                if k in x: yield from walk(x[k])
+    for b in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>',s,re.S):
+        try: d=json.loads(b.strip())
+        except Exception: continue
+        for j in walk(d):
+            ls=j.get('jobLocation') or []; ls=ls if isinstance(ls,list) else [ls]
+            l='; '.join(', '.join(v for v in ((x.get('address') or {}).get('addressLocality'),(x.get('address') or {}).get('addressCountry') if isinstance((x.get('address') or {}).get('addressCountry'),str) else '') if v) for x in ls if isinstance(x,dict))
+            if j.get('jobLocationType')=='TELECOMMUTE': l=(l+' (remote)').strip()
+            w=urllib.parse.urljoin(u,j.get('url') or u); co=j.get('hiringOrganization') or {}
+            o.append((f(j.get('title')),l,w,w,(j.get('datePosted') or '')[:10],'text:'+f(j.get('description')),f(co.get('name') if isinstance(co,dict) else co),'Unknown'))
+    if o: return o
+    for h,x in re.findall(r'<a\b[^>]*href="([^"#][^"]*)"[^>]*>(.*?)</a>',s,re.S):
+        x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',x))).strip()
+        if 3<len(x)<140 and score(x,9,''): w=urllib.parse.urljoin(u,html.unescape(h)); o.append((x,'',w,w,'','','','Unknown'))
+    return list({j[2]:j for j in o}.values())
+def board_url(b):
+    """an entry in extra_boards: "Name, address, place" or {"name","url","place"}. Returns (name, address or None, place)"""
+    if isinstance(b,dict): return b.get('name') or b.get('url'),b.get('url'),b.get('place','')
+    n,_,a=str(b).partition(','); a,_,pl=a.strip().partition(','); m=re.search(r'(https?://\S+|[\w-]+(?:\.[\w-]+)+(?:/\S*)?)',a or n)
+    return n.strip(),(m[1] if m[1].startswith('http') else 'https://'+m[1]) if m else None,pl.strip()
 # ---- open job boards with a free public feed. Their terms ask for a link back, so links stay on the board.
 # Each returns (title, location, link, apply link, posted date, detail, company, visa)
 day=lambda n:dt.date.fromtimestamp(int(n)).isoformat()
@@ -207,6 +281,7 @@ def details(r):
     try:
         if d.startswith('text:'): t=d[5:]
         elif 'greenhouse' in d: t=html.unescape(get(d).get('content',''))
+        elif d.startswith('wdjson:'): t=get(d[7:])['jobPostingInfo'].get('jobDescription','')
         elif 'smartrecruiters' in d: t=' '.join(s.get('text','') for s in get(d)['jobAd']['sections'].values() if isinstance(s,dict))
         else: r['flags'].append('posting not read');return r
     except Exception: r['flags'].append('posting could not be read');return r
@@ -252,7 +327,7 @@ def scan(mx,days,extra=(),only_boards=False,files=(),sheet=None):
         except Exception as e: err.append(f"TRACKER NOT READ ({os.path.basename(a[-1])}), check duplicates by hand: {type(e).__name__}")
     for l in open(P('companies.psv')):
         c=l.rstrip('\n').split('|')
-        if len(c)==7 and not c[6].startswith('http') and not only_boards: cos.append(c)
+        if len(c)==7 and c[6].strip() and not only_boards: cos.append(c)
     tiers={norm(l.split('|')[0]):(int(l.split('|')[2]),l.split('|')[1],l.split('|')[0]) for l in open(P('companies.psv')) if l.strip()}
     def known(n):
         n=norm(n)
@@ -277,17 +352,28 @@ def scan(mx,days,extra=(),only_boards=False,files=(),sheet=None):
             a,b=(r,o) if r['rank']<o['rank'] else (o,r)
             a['_also']=list(dict.fromkeys([*a.get('_also',[]),*b.get('_also',[]),b['location']])); out[key]=a
         return 1
-    counts={};boards={}
+    counts={};boards={};pages={};unread=[]
     with cf.ThreadPoolExecutor(16) as ex:
-        fs={ex.submit(globals()[c[6].split(':')[0]],c[6].split(':')[1]):c for c in cos}
+        fs={ex.submit(page if c[6].startswith('http') else globals()[c[6].split(':',1)[0]],c[6] if c[6].startswith('http') else c[6].split(':',1)[1]):c for c in cos}
+        xb={ex.submit(page,a):(n,pl) for n,a,pl in map(board_url,C.get('extra_boards',[])) if a}
         qs={ex.submit(clera,q):q for q in (C['searches'] if ON.get('clera') and not only_boards else [])}
         bs={ex.submit(globals()[b]):n for b,n in BOARDS.items() if ON.get(b)}
         te=ex.submit(techeurope) if ON.get('techeurope') else None
         for f in cf.as_completed(fs):
             c=fs[f]
             try: js=f.result()
-            except Exception as e: err.append(f"{c[0]}: {type(e).__name__}");continue
-            counts[c[0]]=sum(add(c[0],int(c[2]),c[1],j,'Career page scan') for j in js)
+            except Exception as e:
+                err.append(f"{c[0]}: {type(e).__name__}")
+                if c[6].startswith('http'): unread.append(c[0])
+                continue
+            if c[6].startswith('http'): pages[c[0]]=len(js)
+            counts[c[0]]=sum(add(c[0],int(c[2]),c[1],(j[0],j[1] or c[4])+tuple(j[2:6]),'Career page scan') for j in js)
+        for f,(n,pl) in xb.items():
+            try: js=f.result()
+            except Exception as e: err.append(f"{n}: {type(e).__name__}"); unread.append(n); continue
+            boards[n]=len(js)
+            for j in js:
+                co=j[6] or f'Not named ({n})'; k=known(co); add(k[2] if k else co,k[0] if k else None,k[1] if k else '',(j[0],j[1] or pl)+tuple(j[2:]),n,j[7])
         for e in extra:
             k=known(e['company']); u=clean(e['link'])
             add(k[2] if k else e['company'],k[0] if k else None,k[1] if k else '',(e['title'],e.get('location',''),u,u,e.get('posted') or today.isoformat(),''),e.get('source') or 'LinkedIn alert',few=applicants(e.get('applicants')))
@@ -326,7 +412,7 @@ def scan(mx,days,extra=(),only_boards=False,files=(),sheet=None):
     for r in pick:
         r['row']=[today.isoformat(),'',r['company'],r['title'],r['location'],r['apply'],r['source'],r['visa'],r['score'],'New','. '.join((['Posted '+r['posted']] if r['posted'] and r['source']!='LinkedIn alert' else [])+r['flags'])]
     pick=[{'row':r['row'],'tier':r['tier'],'location_rank':r['rank']} for r in pick]
-    return dict(date=today.isoformat(),tracker_rows_read=had,feeds_read=len(counts),feed_errors=err,roles=pick,waiting_for_later_days=found-len(pick),older_high_roles_left_out=len(late),older_high_examples=sorted(late.values())[:8],job_board_roles_read=boards,companies_with_matches=sorted(k for k,v in counts.items() if v),feed_companies_checked=sorted(counts),techeurope_jobs_read=len(tl))
+    return dict(date=today.isoformat(),tracker_rows_read=had,careers_pages_read=pages,not_read_search_by_hand=unread,feeds_read=len(counts),feed_errors=err,roles=pick,waiting_for_later_days=found-len(pick),older_high_roles_left_out=len(late),older_high_examples=sorted(late.values())[:8],job_board_roles_read=boards,companies_with_matches=sorted(k for k,v in counts.items() if v),feed_companies_checked=sorted(counts),techeurope_jobs_read=len(tl))
 if __name__=='__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     if not T['high']: sys.exit('Not set up yet: config.json has no job titles in it.')
