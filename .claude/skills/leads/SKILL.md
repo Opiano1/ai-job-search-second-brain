@@ -23,7 +23,7 @@ step whose permission is "no". If a step fails, carry on and say so in the summa
    subject:"jobs for you" subject:"is hiring" subject:"job recommendation" subject:"new opening" subject:"career opportunity"}`, plus the boards in
    `extra_boards` in `config.json`. Skip newsletters, community posts and replies to applications. Open every alert, not only the newest, in full and read to the end: an alert lists
    several roles, not only the one in the subject. Write every role that could fit to a temporary JSON file as a list of
-   `{"company","title","location","link","source"}`, source "LinkedIn alert", "Indeed alert" and so on.
+   `{"company","title","location","link","source"}`, source "LinkedIn alert", "Indeed alert" and so on. Where the alert shows how many people applied ("23 applicants", "Over 100 applicants", "Be an early applicant"), copy those words into `"applicants"`; leave it out when not shown, never guess. Where it shows a posting date, put it in `"posted"` as YYYY-MM-DD.
    **Reddit** comes in as F5Bot emails. Keep only posts from someone hiring. Company is the employer named, or
    "Not named (r/[subreddit])". Source "Reddit". Don't open reddit.com or a copy of it. No place given: list it in the summary only.
 
@@ -49,6 +49,6 @@ step whose permission is "no". If a step fails, carry on and say so in the summa
    **To dos.** Sync, as the README's "To dos" describes.
 
 9. **Summary.** The tracker link; the three to dos to do next, and any overdue; High roles (company, title, place, one reason or warning); counts of Medium and Low; target
-   companies with new openings; companies not on the list yet; follow-ups due; kits waiting to be submitted; roles not triaged for 3 days. End with what to
+   companies with new openings; companies not on the list yet; follow-ups due; kits waiting to be submitted; roles not triaged for 3 days; how many High roles were left out for being older than `fresh_hours` (`older_high_roles_left_out`), with a few examples. End with what to
    do: set Status to Submit, Apply or Skip. If email is allowed, send it once per day, only to the address in `my-setup.md`, after checking Sent for
    today's. No phone number, resume text or form answers in it.

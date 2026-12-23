@@ -4,7 +4,15 @@
  "max_per_day": 25,
  "max_per_company": 4,
  "max_from_boards": 12,
- "days": 30,
+ "fresh_hours": 72,
+ "older_if_few_applicants": {
+  "_help": "A role older than fresh_hours is kept only if its score is listed here, an alert or posting gives its applicant count, the count is at most max_applicants, and it is at most max_days old. \"Be an early applicant\" counts as 0.",
+  "scores": [
+   "High"
+  ],
+  "max_applicants": 50,
+  "max_days": 30
+ },
  "titles": {
   "exclude": [],
   "high": [],
@@ -39,8 +47,12 @@
   "english"
  ],
  "searches": [],
+ "unemployment_center_roles": [],
+ "_unemployment_center_roles_help": "Role keys from unemployment.center/llms.txt, such as \"forward-deployed\", \"product-manager\", \"data-scientist\" or \"solutions-engineer\". Each one is read once a day, newest 50, on top of searches.",
  "extra_boards": [],
- "_extra_boards_example": ["Name of a job board for my field, its-address.org"],
+ "_extra_boards_example": [
+  "Name of a job board for my field, its-address.org"
+ ],
  "clera_countries": [],
  "boards": {
   "clera": false,
@@ -51,6 +63,8 @@
   "himalayas": true,
   "jobicy": true,
   "weworkremotely": true,
-  "hackernews": false
+  "hackernews": false,
+  "forwarddeployed": false,
+  "unemploymentcenter": true
  }
 }

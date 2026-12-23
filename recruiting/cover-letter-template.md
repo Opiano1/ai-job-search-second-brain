@@ -18,12 +18,15 @@ Identify:
 - Problems the company appears to need this person to solve
 - Important terminology used by the employer
 - Any experience requirements I may not fully meet
+- The best reason they would hesitate about me (for example "strong on the technical side, but can they own a business outcome?").
+  Let the strongest example answer it. Never name the doubt in the letter
 
 Prioritise what the person will actually DO over copying the requirements section.
 
 ## Step 2: Match my experience
 
-Match the employer's most important needs against my actual experience. Choose only the 1 or 2 strongest examples from my
+Match the employer's three most important needs against my actual experience. Develop only the 1 or 2 strongest examples in full
+(the impact story and, if it adds value, one more); the third need gets one sentence with its number. Draw them from my
 work, volunteering, projects, university projects, technical skills, or leadership and team experience.
 
 For each example, focus on:
@@ -55,12 +58,27 @@ and interests.
 
 ## Step 4: Write the cover letter
 
-- **Paragraph 1, why this role.** The position I am applying for, and a natural connection between it and my background.
-- **Paragraph 2, strongest evidence.** My strongest relevant experience, showing how I can contribute to one of their main
-  needs. Give context and explain the outcome instead of repeating resume bullets.
-- **Paragraph 3, second strongest evidence, and why this company or team.** Another relevant example if it adds value.
-  Connect my experience with the company's work, technology, team or the role's responsibilities.
+- **Paragraph 1, the hook: curiosity, connection, solution.** Name the exact job title. Open on one specific thing about this
+  company: an achievement, a product, a challenge it is working on, or what the posting says the role must fix. Then the
+  connection: why that matters to someone with my background. Then the solution: the kind of result I bring, in one clause,
+  as the bridge to paragraph 2. Real interest shows through the specific detail, never through flattery or "I am excited".
+  The detail must come from the posting or the firm file, with its source.
+- **Paragraph 2, the impact story.** My single most impressive achievement for this role, under 100 words, told as
+  situation, action, outcome: how hard the problem was, what I did differently, and the measured result with its scale and
+  business impact. Show the work being done instead of claiming the skill.
+- **Paragraph 3, the value match.** The employer's other top needs (three needs in all, counting paragraph 2), each matched
+  to one achievement with a precise number or a concrete outcome from `me/facts.md`. One or two sentences each, linked by a
+  natural transition, not a list. If no fact has a number for a need, give the concrete outcome or leave that need out.
+  End by connecting this evidence to the company's work, team or the role's responsibilities.
 - **Closing, brief.** Interest in discussing the position and contributing to the team.
+
+Use these only when they fit, and only from facts:
+- **Career path.** When the role is a step to a new kind of job, one sentence that shows the move as deliberate: what my
+  earlier roles gave me that this role needs.
+- **Fast learner.** When the posting asks for something I am still building, one real example of learning a new area fast,
+  with its fact number. Never list learning goals or promise to learn a tool.
+- **Interest in the industry.** One recent development at the company or in its field, taken from the firm file with its
+  date, tied to the role. Never a statement of passion or excitement.
 
 **Never in a letter:** when I finish a degree, my start date or when I am available, my visa, and whether I will relocate. They can rule me out before anyone
 reads the rest. Give these only when a form asks. The letter covers my experience and my interest in the role, nothing else.
@@ -79,6 +97,7 @@ Writing rules:
 - Avoid obvious AI phrasing such as "I am particularly drawn to...", "I am excited about the opportunity to leverage...",
   "I am confident that my unique blend of..." and "I would be thrilled to...".
 - Vary sentence structure so the writing sounds natural.
+- Use sentences I could say aloud in an interview. If I couldn't explain a line under pressure, cut it.
 
 Most importantly: WHY I'M INTERESTED, then WHY I'M QUALIFIED (the 1 or 2 strongest pieces of evidence), then WHY THAT MATTERS
 TO THEM, then CLOSE. The letter should complement my resume, not repeat it.

@@ -78,7 +78,9 @@ Set Stage, Stage Date today, Next Action and Next Action Date, in Pipeline and i
 For an interview stage, add one to Interviews Scheduled in this week's Weekly Summary row.
 
 ## "Submitted [company]"
-1. Ask what I changed on the form, if anything, and for the confirmation if I have it.
+1. Ask what I changed on the form, if anything, and for the confirmation if I have it. If email is connected, search it for the
+   application system's confirmation from today and save its sender, time and first line. None found: record that I said it was sent, and that no confirmation was seen.
+   Answers I typed on the page myself go in the record as "answered by me on the page", never guessed.
 2. Copy the resume (PDF and Word), cover letter, form responses, posting and confirmation into the application's `submitted/`. Never edit them after.
 3. Set Date Applied, then do "Update [company] to Applied".
 

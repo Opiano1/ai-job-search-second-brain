@@ -121,7 +121,34 @@ def hackernews():
             u=f"https://news.ycombinator.com/item?id={c['objectID']}"
             o.append((s[i][:120],'; '.join(p for k,p in enumerate(s) if k not in(0,i) and len(p)<80),u,u,c['created_at'][:10],'text:'+t,s[0][:60],'Yes' if re.search(r'\bvisa\b',' '.join(s),re.I) and not re.search(r'\bno visa',' '.join(s),re.I) else 'Unknown'))
     return o
-BOARDS={'remoteok':'Remote OK','remotive':'Remotive','arbeitnow':'Arbeitnow','himalayas':'Himalayas','jobicy':'Jobicy','weworkremotely':'We Work Remotely','hackernews':'Hacker News'}
+def fd_job(u):
+    s=raw(u); m=lambda p:html.unescape((re.search(p,s) or ['',''])[1])
+    t,_,co=m(r'property="og:title" content="([^"]+)"').rsplit(' \u00b7 ',1)[0].rpartition(' at ')
+    l=next((x for x in m(r'property="og:description" content="([^"]+)"').split(' \u00b7 ')[1:] if not re.search(r'[$\u20ac\u00a3\d]K|[$\u20ac\u00a3]\d',x)),'')  # never the salary
+    a=m(r'href="(https?://[^"]+)"[^>]*>[^<]*[Aa]pply') or u
+    return (t.strip(),l,u,a,'','',co.strip(),'Unknown')
+def forwarddeployed():
+    """forwarddeployed.fun: forward deployed roles only, gathered hourly from public job boards.
+    Its sitemap lists every role with a date; read the newest 80 from the last 10 days"""
+    cut=(dt.date.today()-dt.timedelta(10)).isoformat()
+    es=sorted(re.findall(r'<loc>(https://www\.forwarddeployed\.fun/jobs/[^<]+)</loc>\s*<lastmod>(\d{4}-\d\d-\d\d)',raw('https://www.forwarddeployed.fun/sitemap.xml')),key=lambda e:e[1],reverse=True)
+    es=[e for e in es if e[1]>=cut][:80]
+    def one(e):
+        try: j=fd_job(e[0]); return j[:4]+(e[1],)+j[5:]
+        except Exception: return None
+    with cf.ThreadPoolExecutor(6) as ex: return [j for j in ex.map(one,es) if j and j[0]]
+def unemploymentcenter():
+    """unemployment.center: a public job map with a documented JSON API (no key; its terms allow agents, not bulk copies).
+    One page of the newest 50 per search, and per role key in unemployment_center_roles. Links go to the employer's apply page"""
+    o=[]
+    for p in [{'q':q} for q in C['searches']]+[{'role':r} for r in C.get('unemployment_center_roles',[])]:
+        for j in get('https://unemployment.center/api/jobs?'+urllib.parse.urlencode({**p,'sort':'newest','limit':50}))['jobs']:
+            if not (j.get('postedAt') and j.get('applyUrl') and j.get('title') and j.get('company')): continue
+            l=(j.get('location') or '')+(' (remote)' if j.get('remote') else '')
+            o.append((j['title'],l,f"https://unemployment.center/job/{j['id']}",j['applyUrl'],j['postedAt'][:10],'',j['company'],'Unknown'))
+        time.sleep(1)
+    return o
+BOARDS={'remoteok':'Remote OK','remotive':'Remotive','arbeitnow':'Arbeitnow','himalayas':'Himalayas','jobicy':'Jobicy','weworkremotely':'We Work Remotely','hackernews':'Hacker News','forwarddeployed':'Forward Deployed','unemploymentcenter':'Unemployment Center'}
 # ---- where
 US=r"united states|\busa?\b|\bus-|, ?(al|ak|az|ar|co|ct|fl|ga|hi|id|il|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy|dc)\b|, ca\b(?!.*canada)|san francisco|new york|massachusetts|california|texas|seattle|chicago|boston|austin|atlanta|denver|los angeles|menlo park|bellevue|san mateo|washington"
 LOC=[(n,rx(g['match'])) for n,g in enumerate(C['places'],1)]; USR=C.get('united_states_rank'); FAR=C.get('low_score_max_rank',4)
@@ -147,6 +174,20 @@ def tidy(l):
             if q and q not in x and not(q=='United Kingdom' and 'UK' in x): x.append(q)
         if x and ', '.join(x) not in ps: ps.append(', '.join(x))
     return '; '.join(ps)[:110]
+# ---- how fresh: roles posted in the last fresh_hours, or older good fits that few people have applied to
+H=C.get('fresh_hours',72); FA=C.get('older_if_few_applicants',{})
+def applicants(x):
+    """a count from an alert or posting: 23, "23 applicants", "Over 100 applicants", "Be an early applicant". None if not given"""
+    if x is None or x=='': return None
+    if isinstance(x,(int,float)): return int(x)
+    s=str(x).lower().replace(',','')
+    m=re.search(r'first (\d+) applicants',s)
+    if m: return int(m[1])
+    if 'early applicant' in s: return 0
+    m=re.search(r'(?:over|more than) (\d+)',s)
+    if m: return int(m[1])+1
+    m=re.search(r'(\d+)\+? ?(?:applicants|applications|candidates|people)',s) or re.fullmatch(r'\s*(\d+)\s*',s)
+    return int(m[1]) if m else None
 # ---- what
 def score(t,tier,typ):
     """rules run in this order: exclude, high, special rules, medium, low (low only at my target companies)"""
@@ -205,7 +246,7 @@ def known_file(p):
     return rows_known(d,p)
 def in_sheet(i,tab): return rows_known(list(csv.reader(io.StringIO(raw(f"https://docs.google.com/spreadsheets/d/{i}/gviz/tq?"+urllib.parse.urlencode({'tqx':'out:csv','headers':1,'sheet':tab}))))),tab)
 def scan(mx,days,extra=(),only_boards=False,files=(),sheet=None):
-    today=dt.date.today(); seen=set(load('seen.json',[])); cos=[];err=[];out={};had={}
+    today=dt.date.today(); seen=set(load('seen.json',[])); cos=[];err=[];out={};late={};had={}
     for f,a in [(known_file,(p,)) for p in files]+([(in_sheet,(sheet,t)) for t in('New Leads','Pipeline','Dismissed')] if sheet else []):
         try: more,k=f(*a); seen|=more; had[os.path.basename(a[-1])]=k
         except Exception as e: err.append(f"TRACKER NOT READ ({os.path.basename(a[-1])}), check duplicates by hand: {type(e).__name__}")
@@ -217,14 +258,19 @@ def scan(mx,days,extra=(),only_boards=False,files=(),sheet=None):
         n=norm(n)
         for k,v in tiers.items():
             if n==k or k.startswith(n+' ') or n.startswith(k+' '): return v
-    def add(co,tier,typ,j,src,visa='Unknown'):
+    def add(co,tier,typ,j,src,visa='Unknown',few=None):
         t,l,u,a,d,det=j[:6]; s=score(t,tier,typ); w=place(l)
         if not s or not w: return 0
         if s=='Low' and w[0]>FAR: return 0
         key=norm(co)+'|'+norm(t); old=(today-dt.date.fromisoformat(d)).days if d else None
-        if old is not None and old>(days*2 if s=='High' else days): return 1
         if u in seen or key in seen: return 1
-        r=dict(company=co,title=t.strip(),location=tidy(l),link=u,apply=a,source=src,visa=visa,score=s,rank=w[0],tier=tier,posted=d,flags=[],_d=det,_k=key)
+        note=[]
+        if old is not None and old*24>H:
+            if not(s in FA.get('scores',[]) and few is not None and few<=FA.get('max_applicants',0) and old<=FA.get('max_days',0)):
+                if s=='High': late[key]=f"{co}: {t.strip()}, posted {d}"
+                return 1
+            note=[f'older than {H} hours but only {few} applicants']
+        r=dict(company=co,title=t.strip(),location=tidy(l),link=u,apply=a,source=src,visa=visa,score=s,rank=w[0],tier=tier,posted=d,flags=note,_d=det,_k=key)
         o=out.get(key)
         if not o: out[key]=r
         else:
@@ -244,7 +290,7 @@ def scan(mx,days,extra=(),only_boards=False,files=(),sheet=None):
             counts[c[0]]=sum(add(c[0],int(c[2]),c[1],j,'Career page scan') for j in js)
         for e in extra:
             k=known(e['company']); u=clean(e['link'])
-            add(k[2] if k else e['company'],k[0] if k else None,k[1] if k else '',(e['title'],e.get('location',''),u,u,e.get('posted') or today.isoformat(),''),e.get('source') or 'LinkedIn alert')
+            add(k[2] if k else e['company'],k[0] if k else None,k[1] if k else '',(e['title'],e.get('location',''),u,u,e.get('posted') or today.isoformat(),''),e.get('source') or 'LinkedIn alert',few=applicants(e.get('applicants')))
         for f,q in qs.items():
             try: js=f.result()
             except Exception as e: err.append(f"Clera {q}: {type(e).__name__}");continue
@@ -280,7 +326,7 @@ def scan(mx,days,extra=(),only_boards=False,files=(),sheet=None):
     for r in pick:
         r['row']=[today.isoformat(),'',r['company'],r['title'],r['location'],r['apply'],r['source'],r['visa'],r['score'],'New','. '.join((['Posted '+r['posted']] if r['posted'] and r['source']!='LinkedIn alert' else [])+r['flags'])]
     pick=[{'row':r['row'],'tier':r['tier'],'location_rank':r['rank']} for r in pick]
-    return dict(date=today.isoformat(),tracker_rows_read=had,feeds_read=len(counts),feed_errors=err,roles=pick,waiting_for_later_days=found-len(pick),job_board_roles_read=boards,companies_with_matches=sorted(k for k,v in counts.items() if v),feed_companies_checked=sorted(counts),techeurope_jobs_read=len(tl))
+    return dict(date=today.isoformat(),tracker_rows_read=had,feeds_read=len(counts),feed_errors=err,roles=pick,waiting_for_later_days=found-len(pick),older_high_roles_left_out=len(late),older_high_examples=sorted(late.values())[:8],job_board_roles_read=boards,companies_with_matches=sorted(k for k,v in counts.items() if v),feed_companies_checked=sorted(counts),techeurope_jobs_read=len(tl))
 if __name__=='__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     if not T['high']: sys.exit('Not set up yet: config.json has no job titles in it.')
@@ -290,4 +336,4 @@ if __name__=='__main__':
         mx=int(sys.argv[sys.argv.index('--max')+1]) if '--max' in sys.argv else C['max_per_day']
         ex=json.load(open(sys.argv[sys.argv.index('--extra')+1])) if '--extra' in sys.argv else []
         files=[sys.argv[i+1] for i,a in enumerate(sys.argv) if a=='--known']; sh=sys.argv[sys.argv.index('--sheet')+1] if '--sheet' in sys.argv else None
-        print(json.dumps(scan(mx,C['days'],ex,'--boards' in sys.argv,files,sh),ensure_ascii=False,indent=1))
+        print(json.dumps(scan(mx,H,ex,'--boards' in sys.argv,files,sh),ensure_ascii=False,indent=1))

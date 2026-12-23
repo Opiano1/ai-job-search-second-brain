@@ -54,7 +54,7 @@ Status is New, Submit, Apply or Skip.
    subject:"jobs for you" subject:"is hiring" subject:"job recommendation" subject:"new opening" subject:"career opportunity"}`, plus one
    `from:` for each board in `extra_boards` in `config.json`. Open **every** job alert it returns, not only the newest, in full (`PLAIN_TEXT`), and
    read to the end: an alert lists several roles. Skip newsletters, community posts and replies to applications. Write every role that could fit to
-   `/tmp/extra.json`, a list of `{"company","title","location","link","source"}`, source "LinkedIn alert", "Indeed alert" and so on.
+   `/tmp/extra.json`, a list of `{"company","title","location","link","source"}`, source "LinkedIn alert", "Indeed alert" and so on. Where the alert shows how many people applied ("23 applicants", "Over 100 applicants", "Be an early applicant"), copy those words into `"applicants"`; leave it out when not shown, never guess. Where it shows a posting date, put it in `"posted"` as YYYY-MM-DD.
    F5Bot emails are Reddit posts: keep only someone hiring. Company is the employer named, or "Not named (r/[subreddit])". Source "Reddit".
    A post with no place goes in the email, not the tracker.
 
@@ -88,7 +88,7 @@ Status is New, Submit, Apply or Skip.
 11. **Email**, once, only to the address in the prompt. Subject: "[N] new roles, [H] High: [day month]". Short, plain, in this order:
     the tracker link; the three to dos to do next and any overdue; what my ticks changed in other tabs; High roles (company, title, place, one reason or warning such as language, visa or years); counts of Medium and Low; target
     companies with new openings; companies not on the list yet; Reddit posts with no place given; contacts whose follow-up is due (name and date
-    only); roles in Pipeline waiting to be submitted; roles not triaged for 3 days or more. Say what to do: set Status to Submit, Apply
+    only); roles in Pipeline waiting to be submitted; roles not triaged for 3 days or more; from the scan output, `older_high_roles_left_out` (High roles older than `fresh_hours` with no sign of few applicants) and up to three of `older_high_examples`. Say what to do: set Status to Submit, Apply
     or Skip. Last lines: alert emails found and opened, companies searched by name, and anything skipped, blocked or failed. Send it even when
     nothing new was found.
 

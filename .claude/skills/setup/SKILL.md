@@ -86,8 +86,12 @@ Fill `recruiting/automation/config.json`. Keep valid JSON, then load it once wit
   Set `remote_rank` only if they want worldwide remote roles.
 - `my_languages`: languages they can work in. Postings asking for another one get flagged.
 - `searches`: four to six short phrases for their jobs.
+- `fresh_hours` and `older_if_few_applicants`: how new a role must be (72 hours by default), and the exception for older good roles with few
+  applicants. Ask if they want it looser, for example 168 hours in a quiet field.
 - `boards`: Arbeitnow is mostly Germany, the UK and the Netherlands. Himalayas, Remotive, Remote OK, Jobicy and We Work Remotely are remote
-  roles. Hacker News and TechEurope are technology only. Clera is technology and start-ups: if on, set `clera_countries` to
+  roles. Hacker News and TechEurope are technology only. Unemployment Center (unemployment.center) is every field, worldwide, read through its public
+  API with `searches`; for extra categories, put its role keys (from unemployment.center/llms.txt) in `unemployment_center_roles`. Forward Deployed
+  (forwarddeployed.fun) is forward deployed and deployment roles only: switch it on only for those. Clera is technology and start-ups: if on, set `clera_countries` to
   two-letter codes such as "FR". Switch off what doesn't fit.
 - Search the web for two to five job boards specific to their field and country: professional bodies, government or sector
   boards. Put the good ones, name and address, in `extra_boards`. The morning job checks them by web search and reads their alert emails.

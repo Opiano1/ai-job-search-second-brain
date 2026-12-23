@@ -107,7 +107,10 @@ Run at the start of both daily jobs.
 - `companies.psv`: one company per line, seven parts split by `|`: name, type, tier (1 is best), industry, market, target
   roles, then `greenhouse:name`, `ashby:name`, `lever:name`, `smartrecruiters:name` or a careers page address.
 - `find_feeds.py "Company"`: finds that feed name.
-- `scan.py`: reads the feeds and boards, scores, removes duplicates, checks each posting for language, visa and years.
+- `scan.py`: reads the feeds and boards, scores, removes duplicates, checks each posting for language, visa and years. It adds only roles posted
+  in the last `fresh_hours` (72 by default, counted by posting date). One exception, `older_if_few_applicants`: a High role up to 30 days old stays when
+  an alert or posting says 50 people or fewer applied ("Be an early applicant" counts as 0). Most feeds give no applicant count, so their older
+  roles are left out, and the summary says how many High ones were. Roles with no posting date count as posted that day.
 - `build_docs.py`: makes the PDF and Word files from `base-resume.json` and `contact.json`. It refuses any claim that has
   no fact number.
   Paper size is `paper` in `contact.json`: "A4" or "Letter".

@@ -33,6 +33,8 @@ jobicy.com
 weworkremotely.com
 hn.algolia.com
 jobs.techeurope.io
+www.forwarddeployed.fun
+unemployment.center
 ```
 
    Then Add environment. Limited is safer than Full: the scan reads emails and pages written by strangers, and this way it can only reach job sites.
