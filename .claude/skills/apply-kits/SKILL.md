@@ -34,7 +34,8 @@ Read `recruiting/automation/my-setup.md`, `recruiting/automation/README.md`, `re
       open the application page in the browser, read only, to list every question with its options,
       character limit and whether it is required. For a LinkedIn or job board link, find the same role on the company's own site
       and put that link in the tracker. If the posting is closed or can't be read, say so in Next Action and go to the next role.
-   b. **Rules.** Deadline as written, language, visa, years, documents. If a rule blocks the application
+   b. **Scam check**, with `recruiting/automation/scam-check.md`, now that the full posting is open. Two or more signs: build nothing, and follow its "What to do".
+   **Rules.** Deadline as written, language, visa, years, documents. If a rule blocks the application
       (for example fluent German required), prepare nothing more: put the reason in Next Action and the summary.
    c. **Firm file and fit map**, as `/kit` steps 3 and 4 describe. First two lines of the fit map: "Why they'd hesitate" (the best reason, and
       my proof against it) and "Way in" (a contact, or "nobody yet: find one person"). The resume and letter answer the first.
@@ -60,7 +61,8 @@ Read `recruiting/automation/my-setup.md`, `recruiting/automation/README.md`, `re
    i. **Application folder.** Make `recruiting/applications/[firm]-[role]-[city]/record.md` with dates, link, contacts and open questions,
       status "kit ready, NOT submitted", with an empty `submitted/`.
 
-4. **Tracker.** In Pipeline: Job Link becomes the direct application form, Application Kit the folder path,
+4. **Tracker.** In Pipeline: Job Link becomes the direct application form, Application Kit the folder path, Resume Version the angle the resume
+   led with, in two or three words (for example "operations lead" or "analyst"), the same words whenever the angle is the same,
    Stage "Ready to Submit", Stage Date today. Next Action for Apply: "Answer [n] questions, review, submit". For Submit, when every line of
    "Ready to send?" in `submit.md` is true: "Say yes in chat to send". When one isn't: "Needs you: [what]". If
    something blocks it, leave Stage "To Apply" and put the reason in Next Action.

@@ -27,6 +27,7 @@ Every line must be true. If one isn't, the role stays "Ready to Submit" and Next
 - The form is on the company's own site or its application system (Greenhouse, Ashby, Lever, Workable, SmartRecruiters and so on), reached from the
   company's careers page. Never LinkedIn, Easy Apply, a job board's own form, or an email address. Recruitment agencies only if I marked that role.
 - No rule blocks it: language, clearance, a degree or permit I don't have.
+- No scam warning in Notes, and none of the signs in `scam-check.md` on the form or the posting.
 - Every required question has an answer that is approved in `standard-answers.md` or proven by `me/facts.md`. No [?] anywhere.
 - It asks for no account, password, code, ID number, date of birth, bank detail, reference's contact details, test or video.
 - No CAPTCHA. In chat, I can solve it in the browser and you carry on. Some forms (Workable, for one) show "Verify you are human" only after

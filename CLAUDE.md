@@ -66,6 +66,10 @@ I decide what goes out. If `recruiting/automation/my-setup.md` says "not set up"
 | `/met [person]` | Logs a conversation and drafts the thank-you |
 | "They invited me to interview", "they said no", any news | Updates every place it belongs, then lists what changed |
 | "weekly review" | What moved, what's stuck, what to do next |
+| "what gets replies?" | Reply rates by where roles came from, how fast I applied, how I sent, referral and resume, and what to change |
+| "is this a scam? [link or message]" | Checks a posting or recruiter message for the warning signs in `recruiting/automation/scam-check.md` |
+| "check hiring signals" | News at my focus companies that means they'll hire soon, with a message for me to send |
+| "find recruiters for my search" | Recruiters and agencies in my field and places, with a first message for each |
 | "check my system" | Tests every part (tracker, email, alerts, daily jobs, cloud, school site) and says what to fix |
 | "negotiate my offer" | The range with sources, what I can ask for, and a reply for me to send |
 | "update my system from this folder: [path]" | Follows `UPDATING.md`. Keeps my data |

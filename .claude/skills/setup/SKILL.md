@@ -89,6 +89,7 @@ Skip what the documents already answer, but say what you found and let them corr
 - **Salary**, optional: a range for each country. If they don't know, search the web for recent ranges for this job and level, give the sources, and let
   them choose. Write what they approve in `salary.md`, with the date. It stays in this folder.
 - **Shared background** for outreach: schools, past employers, communities.
+- **Recruiters.** Do they work with any recruiters or agencies now? Would they like some in their field? Senior roles, contract work and career changes gain most. Add any they name to `recruiting/recruiters.md` and Contacts, and offer "find recruiters for my search" after setup.
 - **School**, if they are a student or recent graduate: which one, when the programme ends, the date they can start work, whether the school has a careers site or a coach, and dates when
   employers recruit there. For dates they don't know, leave [?] and add "Check my school's recruiting calendar" to To dos.
 - **Their situation and week.** Working, between jobs, changing careers, graduating. Any date that changes the plan (a notice period, an end of
@@ -258,4 +259,5 @@ Run "check my system" from `/tracker` and show the result. Fix what you can; lis
 to "set up" with the date. Then tell them, in a few lines: what works and was tested, what wasn't tested, and what's still [?]. Show them the first
 table in `HOW-IT-WORKS.md` with their own times in it, and "Your 10 minutes each day" with their own times: when the summary arrives, by when to mark
 New Leads, and when the Submit list shows up. Then their stage in `recruiting/playbook.md` with the next three things to do, and the tracker link.
-End with the three things to say most often: "what should I do now?", "submitted [company]" and "weekly review".
+End with the three things to say most often: "what should I do now?", "submitted [company]" and "weekly review". Tell them the weekly review
+also shows what gets replies once applications are two weeks old, and that every role is checked for scams.

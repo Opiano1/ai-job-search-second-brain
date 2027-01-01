@@ -1,6 +1,6 @@
 ---
 name: tracker
-description: On-demand recruiting workflows on the tracker. Use for "prepare application material for this role: [link]", "add this job", "prep me for [company]", "draft outreach for [person] at [company]", "find alumni at [company]", "update [company] to [stage]", "submitted [company]", "submit my marked roles", "what should I do now?", "I did [task]", "build my focus list", "write my pitch", "coffee chat with [person]", "weekly review", "check my system", "negotiate my offer" and any update I share about an application, interview, contact or recruiter reply.
+description: On-demand recruiting workflows on the tracker. Use for "prepare application material for this role: [link]", "add this job", "prep me for [company]", "draft outreach for [person] at [company]", "find alumni at [company]", "update [company] to [stage]", "submitted [company]", "submit my marked roles", "what should I do now?", "I did [task]", "build my focus list", "write my pitch", "coffee chat with [person]", "weekly review", "check my system", "negotiate my offer", "what gets replies?", "is this a scam?", "check hiring signals", "find recruiters for my search" and any update I share about an application, interview, contact or recruiter reply.
 ---
 
 Read `recruiting/automation/my-setup.md` and `recruiting/automation/README.md` first: the tracker, its columns and the safety rules. **Every workflow here ends with the README's To dos sync**, so my list is always current. If more than one
@@ -35,7 +35,9 @@ apply, so never drop it for a low match, its place or its age. Say so in one lin
    - Pipeline, already Applied or later: tell me the date and stop. Pipeline, "Ready to Submit": show me that kit and ask if I want it redone.
    - Pipeline, "To Apply": use that row.
    - New Leads or Dismissed: move that one row to Pipeline the way the README's cleanup does. Leave every other row alone.
-   - Nowhere: append it to Pipeline. Notes: "Added by me, [today]" plus any rule worth knowing.
+   - Nowhere: append it to Pipeline. Notes: "Added by me, [today]" plus any rule worth knowing. Source "Added by me" (or "Recruiter: [name]" or
+     "Referral: [name]" if that's how I heard), Date Found today, Sent By "Apply".
+   Before building, run `recruiting/automation/scam-check.md` on the posting. Two or more signs: stop and tell me.
    The row starts as Stage "To Apply", Stage Date today, Next Action "Kit being prepared in chat, [today]", Referral from Contacts if
    someone there offered one. Read it back. If the company isn't in Target Companies, offer to add it.
 3. **Build the kit** exactly as `/apply-kits` step 3 (a to i), for this role only: resume, cover letter and form responses as
@@ -109,6 +111,7 @@ write [?] until I answer. A fact about me is proposed for `me/facts.md` and adde
 | "The interview went like this" | `record.md`: dated entry with questions, answers, promises. `recruiting/firms/[firm].md`, `people/`, Next Action. Offer a thank-you draft |
 | "They rejected me" / "I got an offer" / "I'm withdrawing" | Pipeline stage (withdrawn: ask whether to use Rejected, and say "I withdrew" in Notes), `record.md` |
 | "I spoke to [person]" | Follow `/met`, including its tracker step. If about a live application, `record.md` too |
+| "A recruiter sent me [role] at [company]" | Check Pipeline for that company first and tell me if I applied or plan to. Scam check. After my yes: Pipeline row with Source "Recruiter: [name]", Date Found today, Sent By "Apply"; `recruiters.md` "Roles sent by recruiters"; Contacts follow-up |
 | "[Person] will refer me" | Contacts: Referral Status "Offered", or "Used" once it has gone in. Pipeline: Referral. `people/`, `record.md` |
 | "I sent the message to [person]" | To dos: Progress "Message sent", then sync, which updates Contacts. `people/`, `outreach-drafts.md` |
 | "[Person] agreed to a call on [date]" | To dos: Progress "Call booked", Due that date, then sync. `people/`. Offer a calendar file and "coffee chat with" |
@@ -156,6 +159,29 @@ Read-only: fix nothing without my yes. Check each line and show a table of pass,
 8. `me/facts.md` was checked by me, and the base resume PDF exists.
 End with the one thing to fix first.
 
+## "What gets replies?"
+Read Pipeline (as the To dos sync does), then `python3 -I recruiting/automation/learn.py` with `--sheet`, `--file "Pipeline=[path]"` or `--csv`.
+Show its tables and "What it suggests", then say in two or three lines what I could change: more of what works, less of what doesn't, one test for
+next week (for example "apply within 3 days of a role appearing" or "find a person before applying at focus companies"). Small groups are hints.
+
+## "Is this a scam? [link or message]"
+Follow `recruiting/automation/scam-check.md`: list each sign you see, check the company and the person on their own sites, search for reports, and
+say plainly: looks real, not sure (and what to check), or likely a scam (and how to report it). Never answer the message for me.
+
+## "Check hiring signals"
+For each company in `recruiting/focus.md` (and in a role-first search, companies with two or more High roles in the last four weeks), search the
+news from the last 14 days: funding, a new leader in my function, a new office in my places, a launch, a big customer, a merger, many similar
+roles, or layoffs. Keep only what has a dated source. Add each to `recruiting/signals.md`. For each good signal: who to write to (by job title, then a
+name only from a public page), and a short message in my voice from `outreach-drafts.md` that mentions the signal, one question, twenty minutes.
+Add "Message someone at [company]: [signal]" to To dos with "remind me to", due in 3 days. Never send anything.
+
+## "Find recruiters for my search"
+Search for agencies and recruiters who specialise in my roles, level and places (agency sites, "[role] recruitment agency [city]", LinkedIn public
+pages, professional bodies). Propose five to eight, each with what they place, where, a source, and why. After my yes: add them to
+`recruiting/recruiters.md` and to Contacts with Connection Type "Recruiter (agency)" or "Recruiter (in-house)" and Next Follow-Up Date, draft a first
+message for each (who I am in two lines, what I'm looking for, one proof, a question), then sync. Follow `recruiters.md`'s rules: they never charge me,
+and they name the company before sending my resume. When a recruiter offers a role, check Pipeline first and tell me if I already applied there.
+
 ## "Negotiate my offer"
 Stage 7 of `playbook.md`. From the offer I paste or describe, and pay data you find for the role and place with sources and dates, show: the range, what is
 usually open to change there (base, bonus, equity, start date, title, remote days, relocation, learning budget), what I want most, and my walk-away point,
@@ -165,6 +191,7 @@ which only I set. Draft the reply in my voice for me to send. Never send it, and
 1. Read To dos, Pipeline, Contacts, New Leads, Weekly Summary, `recruiting/focus.md` and `recruiting/strategy.md`.
 2. Role first or lanes: the reply rate for each lane (Pipeline rows whose title fits it), and companies with two or more High roles in New Leads, Pipeline
    or Dismissed in the last four weeks that aren't in Target Companies yet: offer to add them ("add a company"). Show: the totals in Weekly Summary N1:O15 (sent, waiting, rejected, interviews, reply rate, reply rate for applications 14+ days old) and how they moved since last week; active applications by stage; upcoming interviews; overdue follow-ups; applications whose Stage Date is more than 14 days old;
-   untriaged High roles; kits ready but not sent; people with no follow-up date. Then ask: what did this week teach me, and which focus companies move up, down or out?
+   untriaged High roles; kits ready but not sent; people with no follow-up date. Then "what gets replies?" (below) in short, and "check hiring
+   signals" for the first wave. Recruiters in Contacts with a check-in due. Then ask: what did this week teach me, and which focus companies move up, down or out?
 3. Update this week's row: Interviews Scheduled, Contacts Made (people whose Last Outreach Date is this week), Key Actions Taken, Notes.
 4. Clear To dos with me: for each line overdue by a week, do it, move it or skip it. Run a short "check my system" and name any fail. End with the three things to do next week, most important first.

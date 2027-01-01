@@ -36,6 +36,9 @@ Do this during the day: after the morning summary arrives, and before the evenin
 **How to choose fast.** Setup writes your own rule in `recruiting/strategy.md`, for example: "High match, in my lanes, simple form: Submit. Focus company or
 a stretch role: Apply. Wrong level, a language I don't have, a permit I can't get: Skip." A clear rule keeps this at ten minutes.
 
+**Getting better each week.** The weekly review shows what gets replies (where roles came from, how fast you applied, referrals, resume versions),
+news at your companies that means they'll hire soon, and recruiters due a check-in. Every role is also checked for the signs of a scam.
+
 **Is everything working?** Say `check my system`. It tests the tracker, email, alerts, both daily jobs, the cloud parts and your school site, and tells you what to fix first.
 
 ## Your list: the To dos tab

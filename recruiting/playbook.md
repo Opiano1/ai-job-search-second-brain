@@ -40,12 +40,17 @@ Say: `find alumni at [company]`, `draft outreach for [person] at [company]`, `co
 - One fixed hour a week works better than five minutes a day.
 - Learn first, ask later. Tell people what you did with their advice: almost nobody does.
 - Ask for a referral only for one named role, when the person knows something of your work and can easily say no.
+- Say `check hiring signals`: a company that just raised money, hired a new leader in your field or opened an office where you want to work will hire soon. Write to someone there before the job is posted.
+- Say `find recruiters for my search`: two or three specialist recruiters hear about roles early. They never charge you, and they name the company before sending your resume.
 
 ## 5. Apply well
 Say: `prepare application material for this role: [link]`, or mark roles **Apply** or **Submit** in the tracker.
 - Someone inside first, form second, unless the deadline is close.
 - Tailoring means choosing and reordering true things, never inventing.
 - Within a week of applying, write to one person there.
+- Apply early: roles often get most applications in the first few days.
+- After two weeks of applications, say `what gets replies?` and do more of what works.
+- If a posting or recruiter asks for money, ID or bank details, or moves to WhatsApp or Telegram, say `is this a scam?` before you answer.
 
 ## 6. Interview
 Say: `they invited me to interview at [company]`, `prep me for [company]`, `/prep [company]`.

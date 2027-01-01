@@ -18,7 +18,7 @@ A Google Sheet made from `tracker-template.xlsx`, or the CSV files in `recruitin
 |---|---|
 | To dos | Headings in row 4, rows start at 5 (row 1 and 2 in CSV). A When (formula, never write), B Done, C To do, D Who or where, E Area, F Due, G Minutes, H Progress, I How, J My notes, K From, L Synced, M Key |
 | New Leads | A Date Found, B Last Triaged, C Company, D Role Title, E Location/Office, F Job Link, G Source, H Visa Sponsorship, I Match Score, J Status, K Notes, L Sort (Google Sheet only) |
-| Pipeline | A Company, B Role Title, C Location, D Job Link, E Date Applied, F Referral, G Stage, H Stage Date, I Next Action, J Next Action Date, K Contact, L Interview Prep Link, M Notes, N Application Kit |
+| Pipeline | A Company, B Role Title, C Location, D Job Link, E Date Applied, F Referral, G Stage, H Stage Date, I Next Action, J Next Action Date, K Contact, L Interview Prep Link, M Notes, N Application Kit, O Source, P Date Found, Q Sent By, R Resume Version |
 | Contacts | A Name, B Title, C Company, D LinkedIn URL, E Connection Type, F Connection Status, G Last Outreach Date, H Last Response Date, I Referral Status, J Next Follow-Up Date, K Notes |
 | Target Companies | A Company, B Type, C Tier, D Industry, E HQ / Market, F Target Roles, G Why Target, H Career Page URL, I Visa Sponsorship, J Internal Contact, K Status, L Last Checked Date, M Notes |
 | Dismissed | same as New Leads A to K |
@@ -39,6 +39,8 @@ every row that has a Week Starting date, so never write in H2:L1000. A new week 
 are counted by Stage Date, so a role counts in the week of its latest stage. N1:O15 is the running total: sent, waiting, waiting 14+ days, rejected,
 in interviews, offers, reply rate (also for applications 14+ days old, the fairer one), interview rate, rejection rate, average days to a reply, and
 what is not sent yet. A reply is a rejection, an interview stage or an offer. With CSV files, the weekly review counts the same things from `Pipeline.csv`.
+
+**What gets replies.** `learn.py` reads Pipeline's Source, Date Found, Sent By, Referral and Resume Version and shows which of them get replies, once applications are two weeks old. The weekly review runs it.
 
 ## To dos: my one list
 
@@ -89,6 +91,8 @@ Run at the start of both daily jobs.
 2. Apply: add to Pipeline with Company, Role Title, Location, Job Link and Notes, Stage "To Apply", Stage Date today, Next
    Action "Kit to be prepared". Fill Referral when someone at that company has Referral Status "Offered". Leave
    Date Applied blank. Submit: the same, but Next Action "Marked Submit: kit to be prepared".
+   For both, copy New Leads' Source (G) into Source (O) and its Date Found (A) into Date Found (P), and set Sent By (Q) to "Submit" or "Apply".
+   These are what `learn.py` uses to show what gets replies, so never leave them blank on a new row.
 3. Skip: add to Dismissed, with Last Triaged set to today.
 4. Read the destination and confirm each row arrived. Only then delete the originals, bottom row first, reading the tab
    again right before. Never add a role twice.
@@ -134,3 +138,5 @@ Run at the start of both daily jobs.
 - `../strategy.md`, `../focus.md`, `../pitch.md`, `../coffee-chat.md`, `../outreach-drafts.md`: my plan, my companies, what I say and send.
 - `../cover-letter-template.md`: how every cover letter is written.
 - `seen.json`: roles already offered.
+- `learn.py`: what gets replies. Reply rates by source, speed, way of sending, referral and resume version, from Pipeline. Reads only.
+- `scam-check.md`: the warning signs of a fake job or recruiter, and what to do. `../signals.md`: hiring signals at my companies. `../recruiters.md`: recruiters I work with.

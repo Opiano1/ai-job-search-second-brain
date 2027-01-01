@@ -44,6 +44,7 @@ Status is New, Submit, Apply or Skip.
    - Apply: append to Pipeline with Company, Role Title, Location, Job Link and Notes copied, Stage "To Apply", Stage Date today, Next Action
      "Kit to be prepared". Fill Referral when someone at that company has Referral Status "Offered" in Contacts. Leave Date Applied blank.
    - Submit: the same, with Next Action "Marked Submit: kit to be prepared".
+   - For both: Source (O) from New Leads' G, Date Found (P) from its A, and Sent By (Q) "Submit" or "Apply".
    - Skip: append A to K to Dismissed, with Last Triaged set to today.
 
    Don't add a role that is already there. Read the destination tab and confirm each row arrived. Only then read New Leads again and delete the
@@ -69,7 +70,9 @@ Status is New, Submit, Apply or Skip.
 
 6. **Scan.** `python3 -I scan.py --extra /tmp/extra.json --known /tmp/known.json`, one `--known` per file, with a 5-minute timeout. Run it once. If the
    output is cut short, read the file it was saved to. Each role comes with a ready `row` in New Leads column order. Add "Reddit post, check the
-   employer is real" to Reddit roles. If `feed_errors` says the tracker was not read, or many feeds failed, say so at the top of the email.
+   employer is real" to Reddit roles. Scam check: a role that asks for a fee or payment, asks for ID or bank details, is only by WhatsApp, Telegram or
+   chat, comes from a free email address for a large company, or promises pay far above the market gets "Check: possible scam ([sign])" at the start
+   of its Notes, and the email names it. Two or more signs: put it in Dismissed with Notes "Likely scam: [signs]" instead. If `feed_errors` says the tracker was not read, or many feeds failed, say so at the top of the email.
 
 7. **Add.** Check by eye for the same role under a slightly different title or company name. Append the rest to New Leads with `append_values`, with
    `=MATCH(I[row],{"High","Medium","Low"},0)` in column L. Sort with `sortRange` over A2:L, by column index 11 ascending, then 0

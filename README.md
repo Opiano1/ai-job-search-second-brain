@@ -38,7 +38,9 @@ The more you tell it, the better it gets, and you can improve it as you use it.
 | 📨 **Applies, your way** | **Submit**: it prepares everything, fills in the form and submits it after your yes. **Apply**: it prepares everything and saves it in your folder, you review, edit and submit. **Skip**: you never see it again |
 | 🧭 **Guides** | A playbook with seven stages, from "what do I want?" to "which offer?". One To dos list says what to do next, and why |
 | 🧠 **Keeps you strategic** | A focus list of companies, or a few role and place lanes if you have no list, clear rules for what gets Submit, Apply or Skip, and a weekly review with your reply rate that says what to change |
-| 🤝 **Gets you to people** | Your pitch, people you share a school, employer or community with, messages in your own voice, coffee chat prep and follow-up dates |
+| 📈 **Learns what works** | Shows which sources, how fast you applied, referrals and resume versions get replies, so you do more of what works |
+| 🛡️ **Spots scams** | Checks every role and recruiter message for the signs of a fake job, and stops before anything is sent |
+| 🤝 **Gets you to people** | Your pitch, people you share a school, employer or community with, news at your companies that means they'll hire soon, specialist recruiters, messages in your own voice, coffee chat prep and follow-up dates |
 | 🎤 **Preps you** | A company brief with sources, likely questions and a mock interview |
 
 ## Start here
@@ -92,7 +94,7 @@ During the day, before the evening job runs, open the tracker's **New Leads** ta
 
 Once the evening job has run, open `recruiting/kits/` in your folder: every application it prepared is there, one folder per role, ready for your review and final submission. Setup helps you write your own rule for each choice, so deciding stays quick.
 
-**Things to say:** `what should I do now?` · `where am I in the playbook?` · `prepare application material for this role: [link]` · `find alumni at [company]` · `coffee chat with [person]` · `prep me for [company]` · `weekly review`
+**Things to say:** `what should I do now?` · `what gets replies?` · `check hiring signals` · `find recruiters for my search` · `is this a scam?` · `where am I in the playbook?` · `prepare application material for this role: [link]` · `find alumni at [company]` · `coffee chat with [person]` · `prep me for [company]` · `weekly review`
 
 ## Who it's for
 

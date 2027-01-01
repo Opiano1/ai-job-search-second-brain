@@ -36,7 +36,8 @@ step whose permission is "no". If a step fails, carry on and say so in the summa
    step 8. Not signed in: say so and go on.
 
 4. **Scan.** `python3 -I recruiting/automation/scan.py --extra [that file]`, once, with a 5-minute timeout. If the output is cut short, read the file it was saved to. Each role comes back with a ready `row` in New Leads order. Add "Reddit
-   post, check the employer is real" to the Notes of Reddit roles. Mention any `feed_errors`.
+   post, check the employer is real" to the Notes of Reddit roles. Check every role against the warning signs in `recruiting/automation/scam-check.md`
+   that the alert or posting shows, and follow its "What to do". Mention any `feed_errors`.
 
 5. **Duplicates.** Drop roles already in New Leads, Pipeline or Dismissed: the same link, or the same company and title.
 
@@ -51,7 +52,7 @@ step whose permission is "no". If a step fails, carry on and say so in the summa
    **To dos.** Sync, as the README's "To dos" describes.
 
 9. **Summary.** The tracker link; the three to dos to do next, and any overdue; High roles (company, title, place, one reason or warning); counts of Medium and Low; target
-   companies with new openings; companies not on the list yet; follow-ups due; kits waiting to be submitted; roles not triaged for 3 days; how many High roles were left out for being older than `fresh_hours` (`older_high_roles_left_out`), with a few examples. End with what to
+   companies with new openings; companies not on the list yet; follow-ups due; kits waiting to be submitted; roles not triaged for 3 days; roles flagged as a possible scam, with the sign; how many High roles were left out for being older than `fresh_hours` (`older_high_roles_left_out`), with a few examples. End with what to
    do, in one line: open New Leads and set each new role's Status to Submit, Apply or Skip before the evening kits job (its time from `my-setup.md`),
    with my rule from `recruiting/strategy.md` if there is one. If email is allowed, send it once per day, only to the address in `my-setup.md`, after checking Sent for
    today's. No phone number, resume text or form answers in it.
