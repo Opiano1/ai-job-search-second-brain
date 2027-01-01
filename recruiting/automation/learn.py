@@ -5,8 +5,8 @@ whether I had a referral, and which resume went. Changes nothing and sends nothi
   Private Google Sheet:                        learn.py --file "Pipeline=path"   (a saved read of all Pipeline columns through the connector)
   CSV folder:                                  learn.py --csv recruiting/tracker
   Add --today YYYY-MM-DD in chat. Add --out file.md to save the table as well.
-A reply is any stage after Applied: a screen, an interview round, an offer or a rejection. Only applications sent 14 or more days ago,
-or already answered, count, so last week's applications don't pull the rates down. Groups under 5 applications say "too few to tell"."""
+A reply is any stage after Applied: a screen, an interview round, an offer or a rejection. Only applications sent 14 or more days ago count,
+so every one has had the same time to get an answer. Groups under 5 applications say "too few to tell"."""
 import sys,os,csv,json,io,argparse,urllib.request,urllib.parse
 from datetime import date
 P=argparse.ArgumentParser(); [P.add_argument('--'+x) for x in('sheet','csv','file','today','out')]
@@ -50,11 +50,12 @@ GROUPS=[('Where the role came from',source),
         ('Resume version',lambda r:(r.get('Resume Version') or '').strip() or 'Not recorded')]
 
 sent=[r for r in rows() if day(r.get('Date Applied'))]
-fair=[r for r in sent if r.get('Stage','').strip() in REPLY or (today-day(r['Date Applied'])).days>=14]
+fair=[r for r in sent if (today-day(r['Date Applied'])).days>=14]
 def rate(x,n): return f'{round(100*x/n)}%' if n else '-'
-out=[f'# What gets replies ({today})','',f'{len(sent)} applications sent. {len(fair)} count here: sent 14 or more days ago, or already answered.','']
+out=[f'# What gets replies ({today})','',f'{len(sent)} applications sent. {len(fair)} count here: those sent 14 or more days ago.','']
 if not fair:
-    out.append('Nothing to learn from yet. Come back when applications are two weeks old.'); print('\n'.join(out))
+    so_far=sum(r.get('Stage','').strip() in REPLY for r in sent); old=max(((today-day(r['Date Applied'])).days for r in sent),default=0)
+    out.append(f'Too early to compare: the oldest application is {old} days old. So far {so_far} replies from {len(sent)} sent. Come back when applications are two weeks old.'); print('\n'.join(out))
     if O.out: io.open(O.out,'w',encoding='utf-8').write('\n'.join(out)+'\n')
     sys.exit(0)
 all_r=sum(r['Stage'].strip() in REPLY for r in fair); base=all_r/len(fair) if fair else 0
