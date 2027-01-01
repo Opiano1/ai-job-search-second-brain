@@ -141,7 +141,7 @@ differences in titles, dates and numbers, and draft a headline from `recruiting/
 
 ## "Weekly review"
 1. Read To dos, Pipeline, Contacts, New Leads, Weekly Summary, `recruiting/focus.md` and `recruiting/strategy.md`.
-2. Show: active applications by stage; upcoming interviews; overdue follow-ups; applications whose Stage Date is more than 14 days old;
+2. Show: the totals in Weekly Summary N1:O15 (sent, waiting, rejected, interviews, reply rate, reply rate for applications 14+ days old) and how they moved since last week; active applications by stage; upcoming interviews; overdue follow-ups; applications whose Stage Date is more than 14 days old;
    untriaged High roles; kits ready but not sent; people with no follow-up date. Then ask: what did this week teach me, and which focus companies move up, down or out?
 3. Update this week's row: Interviews Scheduled, Contacts Made (people whose Last Outreach Date is this week), Key Actions Taken, Notes.
 4. Clear To dos with me: for each line overdue by a week, do it, move it or skip it. End with the three things to do next week, most important first.

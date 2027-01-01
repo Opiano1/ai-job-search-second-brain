@@ -132,6 +132,9 @@ Ask: **your own Google Drive folder, or a folder on this computer?**
   you the link. Set the sheet's time zone to theirs.
   **To dos tab.** Get the sheetIds with `get_spreadsheet`. Send the list in `recruiting/automation/todo-tab.json`, unchanged, in one `update_spreadsheet` call: it adds the tab "To dos" in first place, with sheetId
   770001. Write `tabs.json` as `{"New Leads":id,"Pipeline":id,"Contacts":id,"Target Companies":id,"To dos":770001}`.
+  **Weekly Summary counts.** In `recruiting/automation/weekly-summary.json`, replace every `"WEEKLY_SUMMARY_SHEET_ID"` with the Weekly Summary tab's sheetId (a number,
+  no quotes) and send the list in one `update_spreadsheet` call. It adds rejections, interviews, replies and the reply rate per week (H to L, filled in by
+  themselves for every week row) and a running total in N1:O15. Read O2 back: it should be 0 on a new tracker.
 - **This computer.** Use `recruiting/tracker/`, or copy its CSV files to the folder they name. They open in Excel, Numbers or
   LibreOffice. Say that CSV has no drop-downs, so they type Submit, Apply or Skip.
   Say too that the cloud scan needs a Google Sheet.
@@ -196,12 +199,17 @@ fall back to the site's email alerts if the list comes back empty.
    Settings, Battery, Options, "Prevent automatic sleeping on power adapter when the display is off". On Windows: Settings, System, Power.
 
 ## 13. Job alerts
-The scan reads alert emails, so good alerts matter. Give them a short list to switch on themselves, with the exact searches to type:
-- LinkedIn, Indeed and the best boards for their field: one daily alert for each job title and place, sent to the connected Gmail.
+The scan reads alert emails, so good alerts matter: a role with no alert often never reaches the tracker. Build the list from the titles and places in
+`config.json` and `me/profile.md`: one line per title and place, for example "Product Manager, London". Then walk them through switching each one on.
+They do it themselves, signed in to their own account; never sign in or change their settings for them.
+- **LinkedIn**, for every line: Jobs, type the title and the place, search, then turn on "Set alert" (or "Job alert"). Choose daily and email, and check
+  under Settings, Notifications, Job alerts that the emails go to the connected Gmail. Add Remote as a place if they want remote roles.
+- Indeed and the best boards for their field: the same list, one daily alert each, to the same Gmail.
 - Reddit, if it has hiring communities for their field: a free alert at f5bot.com, with a keyword such as a job title and the flag
   `only-subreddit=name1,name2`. The free plan has daily limits, so use specific keywords. Reddit itself can't be read automatically.
 - A school's careers site: step 12 reads it. Its own email alerts are a good backup. Any other site behind a login: "add this job" with the link or text.
-If the alerts go to a different mailbox, ask them to forward them.
+If the alerts go to a different mailbox, ask them to forward them. Write the list in `my-setup.md` under "Job alerts", ticking each one they confirm.
+After the first morning scan, check that an alert email was read; if none came, say which alerts to check. A new title or place later means a new alert.
 
 ## 14. Finish
 Check that `recruiting/automation/submit.md`, `my-setup.md` and the scheduled tasks all say the same about sending, times and email. Set the status in `my-setup.md`

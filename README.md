@@ -23,7 +23,7 @@ Free. Any field. No coding. Set it up with Claude, ChatGPT or another AI tool.
 3. **You pick.** Mark each one Submit, Apply or Skip.
 4. **It prepares everything.** A tailored resume, a cover letter and an answer for each question on the form.
 5. **You review and submit, or it submits for you** if you give it permission.
-6. **It tracks every application**, shows which stage each one is at, and tells you what to do next.
+6. **It tracks every application**, shows which stage each one is at, counts your rejections, interviews and reply rate week by week, and tells you what to do next.
 
 The more you tell it, the better it gets, and you can improve it as you use it.
 
@@ -72,7 +72,7 @@ Then open the folder in your AI tool and paste the prompt from `SETUP-PROMPT.md`
 | Morning | Finds and scores new roles, sends you a summary | Mark each one Submit, Apply or Skip |
 | Evening | Prepares the documents | Read them, say yes, or send them yourself |
 | Any time | Keeps the tracker and To dos in step | Tell it what happened: "I messaged Sam", "they invited me to interview" |
-| Weekly | Shows what moved and what is stuck | Say "weekly review" |
+| Weekly | Shows what moved and what is stuck, with your reply rate | Say "weekly review" |
 
 **Things to say:** `what should I do now?` · `where am I in the playbook?` · `prepare application material for this role: [link]` · `find alumni at [company]` · `coffee chat with [person]` · `prep me for [company]` · `weekly review`
 

@@ -36,6 +36,10 @@ Every line must be true. If one isn't, the role stays "Ready to Submit" and Next
 - No contact there has offered me a referral (Contacts, `people/`). A direct application can cost me the referral, so ask me first.
 - I haven't applied for this role before, in this or another city, and no more than 2 applications go to one company in a run.
   If the company states its own limit, follow it.
+- Gmail has no confirmation for this role yet. Just before opening the form, search my Gmail for the company name from the last 30 days
+  and read any "Thanks for applying", "application received" or similar email. If one names this role, it was already sent: don't fill in
+  the form again. Mark it Applied from that email's date and tell me. Check again right before Submit if the form was filled more than a
+  few minutes earlier or the tab was closed in between. A form can be sent from the browser by someone else while it waits.
 - Resume and letter passed `build_docs.py`, `ats_check.py` and the reviewer's truth check.
 
 ## Filling in and sending

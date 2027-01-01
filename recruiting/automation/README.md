@@ -22,7 +22,7 @@ A Google Sheet made from `tracker-template.xlsx`, or the CSV files in `recruitin
 | Contacts | A Name, B Title, C Company, D LinkedIn URL, E Connection Type, F Connection Status, G Last Outreach Date, H Last Response Date, I Referral Status, J Next Follow-Up Date, K Notes |
 | Target Companies | A Company, B Type, C Tier, D Industry, E HQ / Market, F Target Roles, G Why Target, H Career Page URL, I Visa Sponsorship, J Internal Contact, K Status, L Last Checked Date, M Notes |
 | Dismissed | same as New Leads A to K |
-| Weekly Summary | A Week Starting (Monday), B New Leads Found, C Applications Submitted, D Interviews Scheduled, E Contacts Made, F Key Actions Taken, G Notes |
+| Weekly Summary | A Week Starting (Monday), B New Leads Found, C Applications Submitted, D Interviews Scheduled, E Contacts Made, F Key Actions Taken, G Notes, H Rejections This Week, I Reached Interview This Week, J Applied to Date, K Replies to Date, L Reply Rate to Date, N:O All applications as of today |
 
 - Status: New, Submit, Apply, Skip. Stage: To Apply, Ready to Submit, Applied, Recruiter Screen, Technical Round, Case Study,
   Final Round, Offer, Rejected. Target Companies status: Actively Hiring, Monitoring, Paused.
@@ -33,6 +33,12 @@ A Google Sheet made from `tracker-template.xlsx`, or the CSV files in `recruitin
 - **CSV files:** read and write them with Python's `csv` module, encoding `utf-8-sig`, never by hand. Copy the file
   to `recruiting/tracker/backup/` before writing. If it's locked because it is open in Excel, ask me to close it. Dates are
   YYYY-MM-DD. Sort High, Medium, Low, then oldest first.
+
+**Weekly Summary counts.** On a Google Sheet, H to L are one `ARRAYFORMULA` each, in row 2, reading Pipeline (from `weekly-summary.json`): they fill in
+every row that has a Week Starting date, so never write in H2:L1000. A new week still needs only A, B and the formula in C. Rejections and interviews
+are counted by Stage Date, so a role counts in the week of its latest stage. N1:O15 is the running total: sent, waiting, waiting 14+ days, rejected,
+in interviews, offers, reply rate (also for applications 14+ days old, the fairer one), interview rate, rejection rate, average days to a reply, and
+what is not sent yet. A reply is a rejection, an interview stage or an offer. With CSV files, the weekly review counts the same things from `Pipeline.csv`.
 
 ## To dos: my one list
 

@@ -1,0 +1,380 @@
+[
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": "WEEKLY_SUMMARY_SHEET_ID",
+    "rowIndex": 0,
+    "columnIndex": 7
+   },
+   "fields": "userEnteredValue",
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Rejections This Week"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Reached Interview This Week"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Applied to Date"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Replies to Date"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Reply Rate to Date"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": "WEEKLY_SUMMARY_SHEET_ID",
+    "rowIndex": 1,
+    "columnIndex": 7
+   },
+   "fields": "userEnteredValue",
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\",\"\",COUNTIFS(Pipeline!G:G,\"Rejected\",Pipeline!H:H,\">=\"&A2:A,Pipeline!H:H,\"<\"&A2:A+7)))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\",\"\",COUNTIFS(Pipeline!G:G,\"Recruiter Screen\",Pipeline!H:H,\">=\"&A2:A,Pipeline!H:H,\"<\"&A2:A+7)+COUNTIFS(Pipeline!G:G,\"Technical Round\",Pipeline!H:H,\">=\"&A2:A,Pipeline!H:H,\"<\"&A2:A+7)+COUNTIFS(Pipeline!G:G,\"Case Study\",Pipeline!H:H,\">=\"&A2:A,Pipeline!H:H,\"<\"&A2:A+7)+COUNTIFS(Pipeline!G:G,\"Final Round\",Pipeline!H:H,\">=\"&A2:A,Pipeline!H:H,\"<\"&A2:A+7)+COUNTIFS(Pipeline!G:G,\"Offer\",Pipeline!H:H,\">=\"&A2:A,Pipeline!H:H,\"<\"&A2:A+7)))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\",\"\",COUNTIFS(Pipeline!E:E,\"<\"&A2:A+7)))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF(A2:A=\"\",\"\",COUNTIFS(Pipeline!G:G,\"Rejected\",Pipeline!E:E,\"<\"&A2:A+7,Pipeline!H:H,\"<\"&A2:A+7)+COUNTIFS(Pipeline!G:G,\"Recruiter Screen\",Pipeline!E:E,\"<\"&A2:A+7,Pipeline!H:H,\"<\"&A2:A+7)+COUNTIFS(Pipeline!G:G,\"Technical Round\",Pipeline!E:E,\"<\"&A2:A+7,Pipeline!H:H,\"<\"&A2:A+7)+COUNTIFS(Pipeline!G:G,\"Case Study\",Pipeline!E:E,\"<\"&A2:A+7,Pipeline!H:H,\"<\"&A2:A+7)+COUNTIFS(Pipeline!G:G,\"Final Round\",Pipeline!E:E,\"<\"&A2:A+7,Pipeline!H:H,\"<\"&A2:A+7)+COUNTIFS(Pipeline!G:G,\"Offer\",Pipeline!E:E,\"<\"&A2:A+7,Pipeline!H:H,\"<\"&A2:A+7)))"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=ARRAYFORMULA(IF((A2:A=\"\")+(J2:J=0),\"\",K2:K/J2:J))"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "updateCells": {
+   "start": {
+    "sheetId": "WEEKLY_SUMMARY_SHEET_ID",
+    "rowIndex": 0,
+    "columnIndex": 13
+   },
+   "fields": "userEnteredValue",
+   "rows": [
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "All applications, as of today"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "stringValue": "Number"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Applied (sent)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=COUNT(Pipeline!E2:E)"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Waiting for a reply"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=COUNTIF(Pipeline!G2:G,\"Applied\")"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "  of which 14+ days with no reply"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=COUNTIFS(Pipeline!G2:G,\"Applied\",Pipeline!E2:E,\"<=\"&TODAY()-14)"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Rejected"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=COUNTIF(Pipeline!G2:G,\"Rejected\")"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "In interviews now"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=SUM(COUNTIF(Pipeline!G2:G,{\"Recruiter Screen\",\"Technical Round\",\"Case Study\",\"Final Round\"}))"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Offers"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=COUNTIF(Pipeline!G2:G,\"Offer\")"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Replies (rejected, interviews, offers)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=O5+O6+O7"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Reply rate"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=IF(O2=0,\"\",O8/O2)"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Reply rate, applications 14+ days old"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=IFERROR(SUM(COUNTIFS(Pipeline!G2:G,{\"Rejected\",\"Recruiter Screen\",\"Technical Round\",\"Case Study\",\"Final Round\",\"Offer\"},Pipeline!E2:E,\"<=\"&TODAY()-14))/COUNTIFS(Pipeline!E2:E,\"<=\"&TODAY()-14),\"\")"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Interview rate"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=IF(O2=0,\"\",(O6+O7)/O2)"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Rejection rate"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=IF(O2=0,\"\",O5/O2)"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Average days to a reply"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=IFERROR(ROUND(AVERAGE(FILTER(Pipeline!H2:H-Pipeline!E2:E,Pipeline!E2:E<>\"\",Pipeline!G2:G<>\"Applied\",Pipeline!G2:G<>\"To Apply\",Pipeline!G2:G<>\"Ready to Submit\")),1),\"\")"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "Ready to Submit (not sent)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=COUNTIF(Pipeline!G2:G,\"Ready to Submit\")"
+       }
+      }
+     ]
+    },
+    {
+     "values": [
+      {
+       "userEnteredValue": {
+        "stringValue": "To Apply (not sent)"
+       }
+      },
+      {
+       "userEnteredValue": {
+        "formulaValue": "=COUNTIF(Pipeline!G2:G,\"To Apply\")"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": "WEEKLY_SUMMARY_SHEET_ID",
+    "startRowIndex": 1,
+    "endRowIndex": 1000,
+    "startColumnIndex": 11,
+    "endColumnIndex": 12
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "numberFormat": {
+      "type": "PERCENT",
+      "pattern": "0%"
+     }
+    }
+   },
+   "fields": "userEnteredFormat.numberFormat"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": "WEEKLY_SUMMARY_SHEET_ID",
+    "startRowIndex": 8,
+    "endRowIndex": 12,
+    "startColumnIndex": 14,
+    "endColumnIndex": 15
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "numberFormat": {
+      "type": "PERCENT",
+      "pattern": "0%"
+     }
+    }
+   },
+   "fields": "userEnteredFormat.numberFormat"
+  }
+ },
+ {
+  "repeatCell": {
+   "range": {
+    "sheetId": "WEEKLY_SUMMARY_SHEET_ID",
+    "startRowIndex": 0,
+    "endRowIndex": 1,
+    "startColumnIndex": 7,
+    "endColumnIndex": 15
+   },
+   "cell": {
+    "userEnteredFormat": {
+     "textFormat": {
+      "bold": true
+     },
+     "wrapStrategy": "WRAP"
+    }
+   },
+   "fields": "userEnteredFormat.textFormat.bold,userEnteredFormat.wrapStrategy"
+  }
+ },
+ {
+  "updateDimensionProperties": {
+   "range": {
+    "sheetId": "WEEKLY_SUMMARY_SHEET_ID",
+    "dimension": "COLUMNS",
+    "startIndex": 13,
+    "endIndex": 14
+   },
+   "properties": {
+    "pixelSize": 270
+   },
+   "fields": "pixelSize"
+  }
+ }
+]

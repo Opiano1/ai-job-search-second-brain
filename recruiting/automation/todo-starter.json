@@ -28,12 +28,12 @@
  },
  {
   "key": "prep:alerts",
-  "what": "Switch on my job alerts",
+  "what": "Switch on job alerts for every role and place I want",
   "who": "LinkedIn, Indeed, boards in my field",
   "area": "Admin",
   "days": 3,
   "minutes": 20,
-  "how": "Say \"which job alerts should I set?\""
+  "how": "Say \"which job alerts should I set?\" You get one line per title and place, with the LinkedIn steps."
  },
  {
   "key": "prep:calendar",

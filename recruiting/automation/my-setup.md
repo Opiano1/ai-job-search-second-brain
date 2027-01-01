@@ -28,6 +28,13 @@ Status: not set up
 | Roles marked Submit: Never, After my yes, or Automatic (see `submit.md`) | Never | not asked yet |
 | May Claude tick a required box saying I read the privacy notice, or that my information is true? | no | not asked yet |
 
+## Job alerts
+
+One line per title and place, ticked when I confirm it is on (setup step 13).
+
+| Site | Title | Place | On? |
+|---|---|---|---|
+
 ## Permissions I gave
 
 | Permission | Yes or no | Date |
