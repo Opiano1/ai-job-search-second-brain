@@ -11,22 +11,27 @@
 
 ## Your 10 minutes each day
 
-Do this after the morning summary arrives and before the evening kits job (the times are in `recruiting/automation/my-setup.md`).
+Do this during the day: after the morning summary arrives, and before the evening job runs (both times are in `recruiting/automation/my-setup.md`).
 
 1. Open the summary email, or the tracker's **New Leads** tab. New roles have Status **New**. High matches are at the top.
 2. For each one, read the title, place, score and Notes (visa, language and years of experience are flagged there). Open the link if you're unsure.
-3. Set **Status** in the drop-down:
-   - **Submit**: a good fit and you're happy for it to go out after one check. If you chose "Never" in setup, Submit works like Apply.
-   - **Apply**: you want to read every word first, or it's one of your focus companies or lanes.
-   - **Skip**: not for you. It goes to Dismissed and never comes back.
-   - Leave it **New** to decide tomorrow. The summary reminds you after three days.
-4. That's all until the evening. Changed your mind? Change the Status any time before the kits job runs.
+3. Set its **Status** in the drop-down:
+   - **Submit**: you want the AI to do it all. It prepares your resume, cover letter and answers to the form, fills in the application form and
+     submits it for you, after one yes from you.
+   - **Apply**: you want to check it and send it yourself. It prepares your resume, cover letter and answers to the form and saves them in your folder.
+     You review them, make light edits and submit it yourself.
+   - **Skip**: the role doesn't fit you right now, or you're not interested. It moves to Dismissed and won't come back.
+   - **Not sure yet?** Leave it as **New**. It waits, and the summary reminds you after three days.
+4. That's all until the evening. Changed your mind? Change the Status any time before the evening job runs.
 
-**In the evening**, after the kits job:
-- **Submit roles:** the Claude app shows one numbered list of what's ready. Answer "yes", or name the ones to leave out. Anything it can't answer for you
-  (a question only you know, a CAPTCHA, an account) comes back to you.
-- **Apply roles:** open the kit folder it names: resume, letter and form answers. Change anything, send it on the company's site, then say `submitted [company]`.
-- A role you marked but that needs something from you shows in **To dos** with what to do.
+**After the evening job has run:**
+- **Open your folder, then `recruiting/kits/`.** Every application it prepared is there, one folder per role: the resume and cover letter (PDF and Word) and
+  the form answers, ready for your review and final submission.
+- **Submit roles:** the Claude app shows one numbered list of what's ready. Answer "yes", or name the ones to leave out. It then fills in and submits each form.
+  Anything it can't answer for you (a question only you know, a CAPTCHA, an account to create) comes back to you.
+- **Apply roles:** open the role's folder, review and edit, submit it on the company's site, then say `submitted [company]` so the tracker is updated.
+- A role that needs something from you shows in **To dos** with what to do.
+- If you chose "Never" in setup, Submit works like Apply: it is prepared first, and you submit it yourself.
 
 **How to choose fast.** Setup writes your own rule in `recruiting/strategy.md`, for example: "High match, in my lanes, simple form: Submit. Focus company or
 a stretch role: Apply. Wrong level, a language I don't have, a permit I can't get: Skip." A clear rule keeps this at ten minutes.
@@ -49,9 +54,10 @@ A tick never sends a message or an application.
 
 | You set | You get |
 |---|---|
-| **Skip** | The role moves to Dismissed and isn't offered again |
-| **Apply** | Everything prepared. You check it and press submit |
-| **Submit** | Everything prepared, then sent after one yes from you for the whole list (or never, if you chose that) |
+| **Submit** | Resume, cover letter and form answers prepared, the form filled in and submitted for you, after one yes from you for the whole list (or never, if you chose that) |
+| **Apply** | Resume, cover letter and form answers prepared and saved in `recruiting/kits/`. You review, edit and submit it yourself |
+| **Skip** | The role doesn't fit right now, or you're not interested. It moves to Dismissed and isn't offered again |
+| **New** | Not sure yet. It waits, and the summary reminds you after three days |
 
 A role you marked Submit still waits for you when the form has a question only you can answer, a CAPTCHA, an account to create, a test or a
 security code, or when someone there has offered you a referral.

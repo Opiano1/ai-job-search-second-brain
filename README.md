@@ -35,7 +35,7 @@ The more you tell it, the better it gets, and you can improve it as you use it.
 |---|---|
 | 🔎 **Finds** | Every morning it reads your LinkedIn and Indeed alert emails, open job boards, the boards for your field, company careers pages, and your school's careers site if you use one. It scores each role for you and flags visa, language and years of experience |
 | ✍️ **Prepares** | For each role you pick: a one-page resume, a cover letter and the form answers. Every claim comes from facts you checked. A second AI reviewer grades the drafts before you see them |
-| 📨 **Applies, your way** | **Apply**: everything is ready, you review and send. **Submit**: it fills in the form and sends it after your yes. **Skip**: you never see it again |
+| 📨 **Applies, your way** | **Submit**: it prepares everything, fills in the form and submits it after your yes. **Apply**: it prepares everything and saves it in your folder, you review, edit and submit. **Skip**: you never see it again |
 | 🧭 **Guides** | A playbook with seven stages, from "what do I want?" to "which offer?". One To dos list says what to do next, and why |
 | 🧠 **Keeps you strategic** | A focus list of companies, or a few role and place lanes if you have no list, clear rules for what gets Submit, Apply or Skip, and a weekly review with your reply rate that says what to change |
 | 🤝 **Gets you to people** | Your pitch, people you share a school, employer or community with, messages in your own voice, coffee chat prep and follow-up dates |
@@ -79,15 +79,18 @@ Then open the folder in your AI tool and paste the prompt from `SETUP-PROMPT.md`
 | Any time | Keeps the tracker and To dos in step | Tell it what happened: "I messaged Sam", "they invited me to interview" |
 | Weekly | Shows what moved and what is stuck, with your reply rate | Say "weekly review" |
 
-**The three choices**
+**Your 10 minutes a day**
 
-| Set Status to | Use it when | What happens |
+During the day, before the evening job runs, open the tracker's **New Leads** tab and set the **Status** of each new role:
+
+| Status | What it means | What happens next |
 |---|---|---|
-| **Submit** | A strong fit with a simple form, and you're happy for it to go out after one check | Prepared in the evening, then sent after one yes from you to the whole list |
-| **Apply** | A role that matters a lot, or where you want to read every word first | Prepared in the evening. You review it, change anything, send it, and say `submitted [company]` |
-| **Skip** | Not for you | Moves to Dismissed and never comes back |
+| **Submit** | You want the AI to do it all for you | It prepares your resume, cover letter and form answers, fills in the application form and submits it. It asks for your yes first |
+| **Apply** | You want to check it and send it yourself | It prepares your resume, cover letter and form answers and saves them in your folder. You review them, make light edits and submit it yourself. Then say `submitted [company]` |
+| **Skip** | It doesn't fit you right now, or you're not interested | It moves to Dismissed and won't come back |
+| **New** (leave it) | You're not sure yet | It waits. The summary reminds you after three days |
 
-Leave a role as **New** if you're not sure: it waits, and the summary reminds you after three days. Setup helps you write your own rule for each choice.
+Once the evening job has run, open `recruiting/kits/` in your folder: every application it prepared is there, one folder per role, ready for your review and final submission. Setup helps you write your own rule for each choice, so deciding stays quick.
 
 **Things to say:** `what should I do now?` · `where am I in the playbook?` · `prepare application material for this role: [link]` · `find alumni at [company]` · `coffee chat with [person]` · `prep me for [company]` · `weekly review`
 

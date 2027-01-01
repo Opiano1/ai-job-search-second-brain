@@ -8,7 +8,7 @@ For anyone looking for work, in any field and at any level, with or without a li
 
 **A student whose school has its own careers site** (INSEAD's CareerGlobe is built in)? Do Part A, then read [For students](#for-students).
 
-**Once it runs,** your part is about 10 minutes a day: mark each new role Submit, Apply or Skip. [Your 10 minutes each day](HOW-IT-WORKS.md#your-10-minutes-each-day) shows exactly how.
+**Once it runs,** your part is about 10 minutes a day, before the evening job: in New Leads, mark each new role **Submit** (the AI prepares it and submits it after your yes), **Apply** (it prepares it, you review and submit) or **Skip** (not for you now). [Your 10 minutes each day](HOW-IT-WORKS.md#your-10-minutes-each-day) shows exactly how.
 
 **How to use this page.** Do Part A to get it running. That is enough for daily use. Part B makes the morning scan run while your computer is off. Part C does the same for the application
 documents, and is optional. If a screen looks different from what you read here, tell Claude what you see: menus change.
