@@ -1,7 +1,7 @@
 # My school's careers site: jobs and events
 
 For students and alumni whose school has a careers site behind a login. **INSEAD's CareerGlobe** is built in. It runs on a platform called 12twenty, which many
-schools use: the steps should work there too, but they've only been tested on INSEAD's. Say "check my school's careers site" (or "check CareerGlobe"), or let a weekday job do it.
+schools use: the steps should work there too, but they've only been tested on INSEAD's. On another platform (Handshake, Symplicity, JobTeaser or the school's own), switch on the site's job alerts to my Gmail and add the site to `extra_boards` in `config.json`: the morning scan then reads those emails. Say "check my school's careers site" (or "check CareerGlobe"), or let a weekday job do it.
 
 **Address.** In `my-setup.md`, "School careers site". For INSEAD: `https://insead.12twenty.com`. Below, `[SITE]` means that address.
 

@@ -108,6 +108,8 @@ File names don't matter, and a photo of a page is fine if that's all you have. N
 
 Prefer not to? You can skip any of them. The system then uses files on your computer and shows its summary in the app.
 
+**Job alerts in another mailbox** (Outlook, Yahoo, iCloud, work)? Point your alerts at this Gmail, or forward them to it. The setup asks which address gets your daily summaries: pick the one you read on your phone.
+
 ### A7. Start the setup
 1. In the Claude app, click **Code**. Above or below the message box, click the folder button and choose your folder: the one that has `CLAUDE.md` in it. If you see another folder with the same name inside, choose the inner one.
 2. Double-click `START-HERE.html` in the folder. It opens in your browser. Click **Copy the setup prompt**.

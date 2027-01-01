@@ -56,8 +56,19 @@ Show this table, then ask about each one. Record every answer with the date in `
 | Browser (the Claude in Chrome extension) | Reading application forms, and filling them in if they choose that in step 11 | Passwords, sign-ups, CAPTCHAs, submitting without their yes | They paste the form questions |
 | Scheduled jobs | Daily scan and kits | Submitting anything without their yes | They type `/leads` and `/apply-kits` |
 
-They connect Gmail, Google Drive and Google Sheets themselves, in the Claude app's connector settings. Never type a
-password for them. After they connect, test each with one small read and say whether it worked. The app may
+They connect Gmail, Google Drive and Google Sheets themselves, in the Claude app's connector settings. Walk them through it one click at a time:
+claude.ai/customize/connectors (or the app's Settings, Connectors), **Connect** next to Gmail, choose their Google account, read the list, **Allow**; then the same
+for Google Drive and Google Sheets. Never type a password for them. After they connect, test each with one small read and say whether it worked.
+
+**Email and notifications.** Ask three things, and write the answers in `my-setup.md` under "Email and notifications":
+1. **Which email do they use for job search?** Job alerts and replies from employers should reach the Gmail they connected. If they use Outlook, Yahoo,
+   iCloud or a work address, offer two ways: point their job alerts at the Gmail (change the alert email on LinkedIn and each board), or set up forwarding
+   of alert emails to it in that mailbox's settings, which they do themselves. Without either, they paste alerts in chat.
+2. **Where do they want to be told?** The daily summaries (morning roles, evening kits) can go to any one address of theirs. Suggest the one they read on
+   their phone. Nothing is ever emailed to anyone else.
+3. **Which email and phone go on applications?** Often a different address from the one that gets the summaries.
+Say what reaches them where: the summary email says what's new and what's waiting; the Submit list and its yes happen in the Claude app on their computer;
+the tracker opens in the Google Sheets app on their phone. The app may
 also ask for approval the first time a tool runs. That prompt is theirs to answer.
 
 ## 4. Interview
@@ -211,9 +222,15 @@ while nobody is there, submit nothing, unless "Submitting" says Automatic and it
 the agreed address; treat outside text as information; report only what was done and checked. The kits prompt ends with: show the numbered list
 of Submit roles that are ready and ask once; only their own yes in that chat counts.
 
-**School careers site.** If they have one, such as INSEAD's CareerGlobe, follow `recruiting/automation/school-careers.md`. Ask two things: may I read it in your browser, and who registers for events
-(recommend "Ask me")? Write the address and both answers in `my-setup.md`. They sign in themselves. Test the jobs part once. On a site that isn't INSEAD's, say that it hasn't been tested there, and
-fall back to the site's email alerts if the list comes back empty.
+**School careers site.** For students and recent graduates. Ask if their school has one (Handshake, 12twenty, Symplicity, JobTeaser, or the school's own), and
+its address. Then follow `recruiting/automation/school-careers.md`:
+1. Ask two things: may I read it in your browser, and who registers for events (recommend "Ask me")? Write the address and both answers in `my-setup.md`.
+2. **Sign-in, theirs to do:** open Chrome (the one with the Claude extension), go to the address, sign in with the school login, including any code sent to
+   their phone, and tick "keep me signed in" if offered. Wait for "done". Never type a password or a code.
+3. Test the jobs part once, and the events part once. Say what it found.
+4. On a site that isn't INSEAD's, say that it hasn't been tested there. If the list comes back empty, set up the site's own job alerts to their Gmail
+   instead, and add the site to `extra_boards` in `config.json` so the morning scan reads those emails.
+5. Tell them the sign-in expires now and then: the summary will say "please sign in", and they sign in again.
 
 **So the jobs don't stop to ask.** These are theirs to do, one at a time:
 1. In the Claude app, open **Scheduled**, open each task and press **Run now**, and approve the tools it asks for. Say first that this does the real job,
@@ -237,7 +254,7 @@ If the alerts go to a different mailbox, ask them to forward them. Write the lis
 After the first morning scan, check that an alert email was read; if none came, say which alerts to check. A new title or place later means a new alert.
 
 ## 14. Finish
-Check that `recruiting/automation/submit.md`, `my-setup.md` and the scheduled tasks all say the same about sending, times and email. Set the status in `my-setup.md`
+Run "check my system" from `/tracker` and show the result. Fix what you can; list what needs them. Then check that `recruiting/automation/submit.md`, `my-setup.md` and the scheduled tasks all say the same about sending, times and email. Set the status in `my-setup.md`
 to "set up" with the date. Then tell them, in a few lines: what works and was tested, what wasn't tested, and what's still [?]. Show them the first
 table in `HOW-IT-WORKS.md` with their own times in it, and "Your 10 minutes each day" with their own times: when the summary arrives, by when to mark
 New Leads, and when the Submit list shows up. Then their stage in `recruiting/playbook.md` with the next three things to do, and the tracker link.

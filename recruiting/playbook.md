@@ -56,6 +56,7 @@ Say: `they invited me to interview at [company]`, `prep me for [company]`, `/pre
 ## 7. Decide
 Say: `compare my offers`.
 - Score each offer against your sentence from stage 1: the daily work, the people, what you learn, the place, the permit, the pay.
+- Say `negotiate my offer` before you accept: most offers have room, and asking politely rarely costs an offer.
 - Get it in writing before you turn anything else down. If your school has rules about offers, read them first.
 - Tell everyone who helped you, whatever you choose.
 

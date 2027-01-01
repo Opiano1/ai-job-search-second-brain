@@ -11,12 +11,13 @@ Status: not set up
 | Tracker link or path | [?] |
 | Spreadsheet ID and the sheetId of each tab | [?] |
 | Who can open the tracker, and who can edit it | [?] (only me, people I chose, or anyone with the link) |
+| Email and notifications: the Gmail my job alerts reach, how other mailboxes forward to it, and where I want summaries | [?] |
 | Summary email: allowed? to which address of mine? | [?] |
 | Morning scan: this computer or the cloud? days and time | [?] |
 | Cloud task: link, repository, date and result of the test | [?] |
 | Kits in the cloud: yes or no, link, repository, date and result of the test | [?] |
 | Application kits: days and time. Most kits in one run | [?] |
-| School careers site: address, may Claude read it, days and time | [?] (INSEAD: https://insead.12twenty.com) |
+| School careers site: platform, address, may Claude read it, days and time | [?] (INSEAD: https://insead.12twenty.com) |
 | Event registration: "Ask me" or "Register for me" | Ask me |
 | Email address and phone to use on applications | [?] |
 | Shared background for outreach (schools, past employers, communities) | [?] |

@@ -1,6 +1,6 @@
 ---
 name: tracker
-description: On-demand recruiting workflows on the tracker. Use for "prepare application material for this role: [link]", "add this job", "prep me for [company]", "draft outreach for [person] at [company]", "find alumni at [company]", "update [company] to [stage]", "submitted [company]", "submit my marked roles", "what should I do now?", "I did [task]", "build my focus list", "write my pitch", "coffee chat with [person]", "weekly review" and any update I share about an application, interview, contact or recruiter reply.
+description: On-demand recruiting workflows on the tracker. Use for "prepare application material for this role: [link]", "add this job", "prep me for [company]", "draft outreach for [person] at [company]", "find alumni at [company]", "update [company] to [stage]", "submitted [company]", "submit my marked roles", "what should I do now?", "I did [task]", "build my focus list", "write my pitch", "coffee chat with [person]", "weekly review", "check my system", "negotiate my offer" and any update I share about an application, interview, contact or recruiter reply.
 ---
 
 Read `recruiting/automation/my-setup.md` and `recruiting/automation/README.md` first: the tracker, its columns and the safety rules. **Every workflow here ends with the README's To dos sync**, so my list is always current. If more than one
@@ -144,10 +144,27 @@ Add the row: Connection Status "Not Connected", Referral Status "None". Ask how 
 The first: ask me the open items in `me/facts.md` ("To check") one at a time, then update that file and the resumes. The second: I open my profile or paste it; list the
 differences in titles, dates and numbers, and draft a headline from `recruiting/pitch.md`. I make the changes on LinkedIn.
 
+## "Check my system", "is everything working?"
+Read-only: fix nothing without my yes. Check each line and show a table of pass, fail or not set up, with one plain next step for each fail:
+1. `my-setup.md` has no [?] left that a job needs (tracker, times, email, Submitting).
+2. The tracker opens, has every tab, and To dos syncs with "Nothing changed" on a second run.
+3. Gmail: one read works. At least one job alert email arrived in the last 3 days; if not, name the alerts in "Job alerts" to check.
+4. The morning scan and evening kits ran on their last due day (Last Checked Dates, New Leads dates, kit folders, the summary in Sent). If the scan is in the cloud, read its last run.
+5. Cloud kits, if set up: `git --version`, `gh auth status`, and one read-only `git ls-remote` on `job-kits`.
+6. Python and Chrome or Edge still work; `companies.psv` and `extra_boards` have nothing marked "not readable" for over a week.
+7. School careers site, if set up: the last check wasn't stopped by a sign-in page.
+8. `me/facts.md` was checked by me, and the base resume PDF exists.
+End with the one thing to fix first.
+
+## "Negotiate my offer"
+Stage 7 of `playbook.md`. From the offer I paste or describe, and pay data you find for the role and place with sources and dates, show: the range, what is
+usually open to change there (base, bonus, equity, start date, title, remote days, relocation, learning budget), what I want most, and my walk-away point,
+which only I set. Draft the reply in my voice for me to send. Never send it, and never guess a number.
+
 ## "Weekly review"
 1. Read To dos, Pipeline, Contacts, New Leads, Weekly Summary, `recruiting/focus.md` and `recruiting/strategy.md`.
 2. Role first or lanes: the reply rate for each lane (Pipeline rows whose title fits it), and companies with two or more High roles in New Leads, Pipeline
    or Dismissed in the last four weeks that aren't in Target Companies yet: offer to add them ("add a company"). Show: the totals in Weekly Summary N1:O15 (sent, waiting, rejected, interviews, reply rate, reply rate for applications 14+ days old) and how they moved since last week; active applications by stage; upcoming interviews; overdue follow-ups; applications whose Stage Date is more than 14 days old;
    untriaged High roles; kits ready but not sent; people with no follow-up date. Then ask: what did this week teach me, and which focus companies move up, down or out?
 3. Update this week's row: Interviews Scheduled, Contacts Made (people whose Last Outreach Date is this week), Key Actions Taken, Notes.
-4. Clear To dos with me: for each line overdue by a week, do it, move it or skip it. End with the three things to do next week, most important first.
+4. Clear To dos with me: for each line overdue by a week, do it, move it or skip it. Run a short "check my system" and name any fail. End with the three things to do next week, most important first.
