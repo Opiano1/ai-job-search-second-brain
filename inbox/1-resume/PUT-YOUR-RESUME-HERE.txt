@@ -1,1 +1,2 @@
-Copy every version of your resume or CV here. PDF or Word.
+Copy every version of your resume or CV here, old ones too. PDF or Word.
+No resume yet? Leave this empty: the setup asks about your roles and builds one.

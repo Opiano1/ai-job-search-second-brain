@@ -16,19 +16,28 @@ what you describe, ask what they see: don't guess.
 ## 1. Check the computer and the AI tool
 - Say which AI tool you are and what you can do here: read and change files, run Python, search the web, read their email, use Google Sheets, use a browser, schedule jobs. Try rather than
   assume, except for things that need their permission first. Write it in `my-setup.md` under "AI tool". If you can't read files or run Python in this folder, stop: send them to `OTHER-AI-TOOLS.md`.
-- Run `python3 --version` (on Windows, `python --version` or `py --version`). It needs 3.9 or later. If it's missing, give them the link
-  python.org/downloads and wait. Write the command that works, and their time zone, in `my-setup.md`. If it isn't `python3`, use theirs wherever this folder says `python3`.
-- Check that Chrome or Edge is installed. It makes the PDFs.
+- **Install what's missing, together.** For each thing below that isn't there, walk them through it one click at a time, as `SETUP-GUIDE.md` Part A
+  says, wait for "done", then check it yourself. They open installers and click; you never install anything without their yes.
+- Run `python3 --version` (on Windows, `python --version` or `py --version`). It needs 3.9 or later. If it's missing, take them through
+  python.org/downloads (on Windows, the "Add python.exe to PATH" box first) and wait. Write the command that works, and their time zone, in `my-setup.md`. If it isn't `python3`, use theirs wherever this folder says `python3`.
+- Check that Chrome or Edge is installed. It makes the PDFs. If they want forms read or filled in, check the Claude in Chrome extension is there and signed in.
+- Git and GitHub come later, only if they choose the cloud in step 12. Say so now, so nothing surprises them.
 - Nothing else needs installing. On Windows or Linux, `ats_check.py` reads only the Word version of a resume unless the free `pypdf` package is there.
   Offer to install it, and carry on without it if they say no.
 - Say what needs the computer: the morning scan can run in the cloud, but preparing and sending applications needs the computer awake with the Claude app open.
 
 ## 2. Documents
-Ask them to copy files into the three folders, and wait for "done":
-- `inbox/1-resume/`: every version of their resume or CV, PDF or Word.
-- `inbox/2-writing/`: three to five things they wrote themselves, past cover letters included.
-- `inbox/3-other/`: optional. LinkedIn profile as PDF, project list, companies they like, two or three postings that are exactly right.
-- `inbox/4-career-guides/`: optional. Guides, resume rules or a careers calendar from their school or adviser.
+Tell them where the folder is on their computer (its full path), and how to open it: on a Mac, Finder, then Documents (or the path); on Windows, File Explorer.
+Show this table, ask them to **copy** (not move) their files into the four folders, and wait for "done":
+
+| Folder | What goes in | How many |
+|---|---|---|
+| `inbox/1-resume/` | Every version of their resume or CV, old ones too, PDF or Word | All |
+| `inbox/2-writing/` | Past cover letters, work emails, posts, an essay or personal statement they wrote themselves | 3 to 5 |
+| `inbox/3-other/` | Optional: LinkedIn profile as PDF (profile, **More** or **Resources**, **Save to PDF**), certificates, project or portfolio list, reviews or references they're happy to use, companies they like, 2 or 3 postings that are exactly right | Any |
+| `inbox/4-career-guides/` | Optional: guides, resume rules or a recruiting calendar from a school, adviser or coach | Any |
+
+Say what never goes in: passwords, ID or passport scans, bank or card details, tax or medical papers. Not sure where something goes? `3-other`.
 Then list what you found and read all of it. If a file won't open, name it and ask for a PDF or pasted text.
 With no resume, ask for their last three roles, and one result from each.
 **Career guides** are for this person only. Take from them the dates, the school's own rules and format, and advice that changes the plan, in your own words, with the file name. Never copy passages into other files.
@@ -192,8 +201,9 @@ GitHub account and about ten steps from them. The other needs nothing more, but 
 
 **Evening kits: this computer, or the cloud?** Once the morning scan works, ask this as a real choice, in plain words. On this computer: nothing more to
 set up, but the computer must be on and awake at that time. In the cloud: it runs while the computer is off, up to 6 kits an evening, but it puts their
-resume and facts in a private GitHub repository, and they say "collect my kits" to bring them here. If they choose the cloud, follow
-`recruiting/automation/cloud-kits-setup.md` one step at a time, exactly as for the scan. Both ways, sending still waits for their yes on this computer.
+resume and facts in a private GitHub repository, and they say "collect my kits" to bring them here. If they choose the cloud, first take them through `SETUP-GUIDE.md`
+C1 and C2 (install Git, install GitHub CLI and run `gh auth login` themselves, in their own Terminal: the sign-in is theirs). Check with
+`git --version` and, once `job-kits` exists, one read-only `git ls-remote` on it. Then follow `recruiting/automation/cloud-kits-setup.md` one step at a time, exactly as for the scan. Both ways, sending still waits for their yes on this computer.
 
 **Jobs on this computer.** Create a scheduled task in the Claude app for the kits, and one for the scan if it isn't in the cloud. Each prompt gives this folder's
 full path, says to read `CLAUDE.md`, `recruiting/automation/README.md` and `recruiting/automation/submit.md`, then follow `apply-kits` or `leads`, and repeats:

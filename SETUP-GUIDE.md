@@ -17,7 +17,7 @@ documents, and is optional. If a screen looks different from what you read here,
 |---|---|---|---|
 | A | The whole system, on your computer | Claude, Python, Chrome, Google | Yes |
 | B | New jobs every morning, computer on or off | A free GitHub account | Recommended |
-| C | Resumes and letters prepared, computer on or off | The same GitHub account, and Git | Optional |
+| C | Resumes and letters prepared, computer on or off | The same GitHub account, Git and GitHub CLI (both free, about 15 minutes) | Optional |
 
 ---
 
@@ -34,6 +34,8 @@ documents, and is optional. If a screen looks different from what you read here,
 | **Tracker** | The spreadsheet with your jobs, applications, contacts and to dos |
 | **Kit** | The documents for one application: resume, cover letter and form answers |
 | **Scan** | The daily search for new jobs |
+| **Terminal** | A window where you type a command and press Enter. On a Mac it's the Terminal app, on Windows Terminal or PowerShell. You only need it in Part C, for two commands |
+| **Git** | A free program that copies files from GitHub to your computer. Part C only |
 
 ## Before you start: what you need
 
@@ -47,6 +49,7 @@ documents, and is optional. If a screen looks different from what you read here,
 | **Google account** | Gmail for job alerts, Sheets for the tracker | Free | You probably have one |
 | **GitHub account** | Part B and C only: holds the files the cloud jobs read | Free | [github.com/signup](https://github.com/signup) |
 | **Git** | Part C only: brings finished documents to your computer | Free | [git-scm.com/downloads](https://git-scm.com/downloads) |
+| **GitHub CLI** | Part C only: signs Git in to your GitHub account, in your browser | Free | [cli.github.com](https://cli.github.com) |
 
 **Which computer?** A Mac or a Windows PC. Linux works with the beta app. A phone or tablet can't run it, but you can open the tracker on your phone.
 
@@ -84,11 +87,17 @@ documents, and is optional. If a screen looks different from what you read here,
 ⚠️ Don't leave it in Downloads: the daily jobs need it to stay in one place.
 
 ### A5. Put your documents in
-Open the folder, then `inbox`:
-- `1-resume`: every version of your resume
-- `2-writing`: past cover letters and other things you wrote yourself, three to five in all
-- `3-other`: optional. LinkedIn profile as PDF, companies you like, postings you would love
-- `4-career-guides`: optional. Guides, resume rules or a careers calendar from your school or adviser
+Open the folder, then `inbox`. Copy your files into these four folders. Copy, don't move: keep your originals where they are.
+
+| Folder | Put in | Why | How many |
+|---|---|---|---|
+| `inbox/1-resume` | Every version of your resume or CV, old ones too, PDF or Word | Every true claim about you is taken from these | All you have |
+| `inbox/2-writing` | Past cover letters, and other things you wrote yourself: work emails, posts, an essay, a personal statement | It learns how you write, so letters sound like you | 3 to 5 |
+| `inbox/3-other` | Optional: your LinkedIn profile as a PDF, certificates and course lists, a project or portfolio list, performance reviews or references you're happy to use, a list of companies you like, 2 or 3 job postings that are exactly right | More proof, and a better idea of what you want | Any |
+| `inbox/4-career-guides` | Optional: guides, resume rules or a recruiting calendar from your school, adviser or coach | Your plan follows their rules and dates | Any |
+
+**Never put in the folder:** passwords, passport or ID scans, bank or card details, tax or medical documents, or anyone else's private information.
+File names don't matter, and a photo of a page is fine if that's all you have. Not sure where something goes? Put it in `3-other` and tell Claude.
 
 **No resume yet?** Carry on. The setup asks about your last roles and builds one from your answers. **LinkedIn as a PDF:** on your profile, click **More** or **Resources**, then **Save to PDF**.
 
@@ -171,9 +180,29 @@ Without this, resumes and letters are prepared by your computer in the evening, 
 
 **Read this first:** it puts your resume, with your phone number and email, and your list of facts in a private GitHub repository. If you don't want that, skip Part C.
 
-1. Install [Git](https://git-scm.com/downloads). On Windows, accept the choices it suggests. On a Mac, open the **Terminal** app, type `git --version` and press Enter. If it offers to install something, accept.
-2. Make a second **private** repository named `job-kits`, as in B2.
-3. Say to Claude: **"set up my evening kits in the cloud"**. It follows `recruiting/automation/cloud-kits-setup.md` with you.
+Say to Claude: **"set up my evening kits in the cloud"**. It goes through C1 to C4 with you, one step at a time.
+
+### C1. Install Git
+*What is Git?* A free program that copies a GitHub repository to your computer. Here it brings your finished documents home each evening. You never open it yourself.
+- **Mac:** open **Terminal** (press Cmd and Space, type `Terminal`, press Enter). Type `git --version` and press Enter. If a window offers to install
+  "command line developer tools", click **Install**, then **Agree**, and wait until it says done (it can take 10 minutes). Type `git --version` again: it shows a version number.
+- **Windows:** go to [git-scm.com/downloads](https://git-scm.com/downloads), click **Windows**, download the installer and open it. Click **Next** on every screen, keeping what it suggests, then **Install** and **Finish**.
+
+### C2. Install GitHub's sign-in helper and sign in
+Your `job-kits` repository is private, so Git has to sign in to your GitHub account once. GitHub's own helper, GitHub CLI, does it in the browser. You never type your password into Claude.
+1. Go to [cli.github.com](https://cli.github.com), click the download button for your computer, open the file and follow the installer.
+2. Open **Terminal** on a Mac, or **Terminal** or **PowerShell** on Windows (Start menu, type the name). Type `gh auth login` and press Enter.
+3. Answer with the arrow keys and Enter: **GitHub.com**, then **HTTPS**, then **Yes** to "Authenticate Git with your GitHub credentials", then **Login with a web browser**.
+4. It shows a code of eight letters and numbers. Copy it, press Enter, and the browser opens GitHub. Sign in if asked, paste the code, click **Continue**, then **Authorize**.
+5. Back in the window it says "Logged in as" your username. You can close it.
+
+✅ *Check:* tell Claude "Git is signed in". It runs one read-only check on your repository and tells you if it worked.
+
+### C3. Make the private folder `job-kits`
+Make a second **private** repository named `job-kits`, as in B2. Claude gives you the files to drag in and checks what is inside them first.
+
+### C4. The rest
+Claude follows `recruiting/automation/cloud-kits-setup.md` with you: letting Claude use `job-kits`, the task, and one test on a role you choose.
 
 ---
 

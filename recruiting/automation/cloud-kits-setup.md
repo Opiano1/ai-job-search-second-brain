@@ -9,6 +9,7 @@ Kits are then prepared on your computer in the evening, as before.
 
 ## Your part
 
+0. Install Git and sign it in to GitHub: `SETUP-GUIDE.md`, C1 and C2. Claude checks both before going on.
 1. Claude runs `make_cloud_kits.py`. Read `cloud-kits/facts.md` and `cloud-kits/contact.json` yourself. Are you fine with these in a private repository?
 2. On github.com: **+**, **New repository**, name `job-kits`, choose **Private**, **Create repository**. Then "uploading an existing file", drag in the 16 files, **Commit changes**. Check that
    the page says Private.
@@ -21,7 +22,7 @@ Kits are then prepared on your computer in the evening, as before.
 1. Show the person the task before creating it: "Evening application kits (cloud)", days, time and time zone (an hour before the job on their computer), the repository, the `job-scan` environment, only the
    Gmail and Google Sheets connectors, and the prompt below. Create it only after a yes, **with its schedule off**.
 2. Test it on one role they choose, after a yes: a test is a real run. Check the run's log, the kit, the tracker row, the email, and that nothing else changed.
-3. On their computer: `collect_kits.py https://github.com/[account]/job-kits`. It needs Git. It checks every kit against their own facts and makes the PDFs. Open one resume together.
+3. On their computer: `collect_kits.py https://github.com/[account]/job-kits`. It needs Git, signed in as in `SETUP-GUIDE.md` C2. If it says it could not collect, check `gh auth status` and take them through C2 again. It checks every kit against their own facts and makes the PDFs. Open one resume together.
 4. Passed: turn the schedule on. Change the kits job on their computer so it first collects cloud kits, then prepares what is left. Write the links and the test date in `my-setup.md`. Failed: leave it
    off, fix the cause, say what is left.
 

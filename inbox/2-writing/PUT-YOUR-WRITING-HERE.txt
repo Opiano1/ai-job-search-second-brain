@@ -1,2 +1,2 @@
-3 to 5 things you wrote yourself: cover letters, emails, posts, an essay.
-Claude learns how you write from these. Leave out anything confidential.
+3 to 5 things you wrote yourself: past cover letters, work emails, posts, an essay, a personal statement.
+Claude learns how you write from these, so your letters sound like you. Leave out anything confidential.

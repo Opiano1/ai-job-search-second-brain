@@ -7,8 +7,8 @@ Set up my job search system in this folder, for my own field, my own level and m
 
 Read AGENTS.md and CLAUDE.md, then follow .claude/skills/setup/SKILL.md from step 1 to the last step. If you can't open these files, stop and tell me: I may have opened the wrong folder. I may not be technical: use plain words, give me one step at a time, and tell me exactly where to click when something is my job. Work through it with me:
 
-1. Check my computer has what this needs, and tell me what is missing. Tell me which parts you can do and which you can't.
-2. Ask me to put my resume and other documents in the inbox/ folders, and wait until I say they are there.
+1. Check my computer has what this needs: Python, Chrome and, if I want it, the Claude in Chrome extension. For anything missing, walk me through installing it one click at a time and check it worked. Tell me which parts you can do and which you can't.
+2. Show me where this folder is on my computer and what to copy into each inbox/ folder: every resume I have, 3 to 5 cover letters or other things I wrote, my LinkedIn profile as a PDF and anything else useful, and what never to put in. Wait until I say they are there.
 3. Tell me which permissions you need, what each one is for and what you will never do with it. Let me say yes or no to each. Work around any no.
 4. Interview me, a few short questions at a time: the jobs I want, other titles for them, level, industries, places in order, when I can start (and my school, if I'm a student), visa and work permits, languages, salary, and anything to avoid. Ask whether I already know which companies I want, or whether I'd rather find the best roles for my job and places wherever they are. Ask for what I already have: target companies, careers page links, the job boards I use. If I have none, that's fine: build my search around my roles and places instead.
 5. Build my profile, facts and writing voice, and wait until I have checked my facts.
@@ -17,7 +17,7 @@ Read AGENTS.md and CLAUDE.md, then follow .claude/skills/setup/SKILL.md from ste
 8. Build my base resume and my standard form answers. Show me each one.
 9. Run one real job scan, show me the results and adjust the filters until they look right.
 10. Ask what you may send for me: nothing, or roles I marked Submit after I say yes to the list.
-11. Schedule the two daily jobs at times I choose: the morning scan, which finds and scores new roles, and the evening kits, which prepare my applications for the roles I picked. Offer to run them in the cloud, so they work while my computer is off, tell me plainly what each one puts online, and take me through every click. If I don't have a GitHub account, show me how to make a free one, one click at a time. If my school has a careers site, set that up too. Test every job once, and wait until each one works.
+11. Schedule the two daily jobs at times I choose: the morning scan, which finds and scores new roles, and the evening kits, which prepare my applications for the roles I picked. Offer to run them in the cloud, so they work while my computer is off, tell me plainly what each one puts online, and take me through every click. If I don't have a GitHub account, show me how to make a free one, one click at a time. For the cloud kits, also walk me through installing Git and GitHub CLI and signing in, and check each one worked. If my school has a careers site, set that up too. Test every job once, and wait until each one works.
 12. Help me switch on LinkedIn job alerts, and alerts on the best boards for my field, for every role and place I want, sent to my Gmail so the morning scan reads them.
 13. Walk me through my daily routine with real roles from the test scan: where I mark each new role Submit, Apply or Skip, by what time, and what happens after each choice. Then show me my week.
 

@@ -45,7 +45,8 @@ The more you tell it, the better it gets, and you can improve it as you use it.
 
 1. **[Download the folder](https://github.com/Opiano1/ai-job-search-second-brain/archive/refs/heads/main.zip)** and open the ZIP. You don't need a GitHub account.
 2. Double-click **`START-HERE.html`** inside it. It walks you through every step, with nothing assumed.
-3. Put your resume in the folder, open it in your AI app, and paste one prompt. It asks you questions and builds the rest.
+3. Copy your files into its `inbox` folders: every resume you have into `1-resume`, 3 to 5 cover letters or other things you wrote into `2-writing`, your LinkedIn PDF and anything else useful into `3-other`, and any careers guides into `4-career-guides`.
+4. Open the folder in your AI app and paste one prompt. It checks your computer, walks you through installing anything missing, asks you questions and builds the rest, including the cloud jobs if you want them.
 
 Prefer to read it all first? The **[setup guide](SETUP-GUIDE.md)** explains every tool, account and click, and what to do when something goes wrong.
 
@@ -67,6 +68,7 @@ Then open the folder in your AI tool and paste the prompt from `SETUP-PROMPT.md`
 | **[Python](https://www.python.org/downloads/) and [Chrome](https://www.google.com/chrome/)** | Both free. The guide shows you how |
 | **A Google account** | Optional. For job alert emails, and a tracker you can open on your phone |
 | **A GitHub account** | Optional and free. Lets the morning scan run while your computer is off |
+| **Git and GitHub CLI** | Optional and free, only for the evening kits in the cloud. Setup walks you through installing both and signing in |
 
 ## Your day with it
 
