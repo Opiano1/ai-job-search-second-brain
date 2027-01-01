@@ -12,6 +12,6 @@ For Claude. The person has downloaded a new version and gives its path. Their ow
 6. **Add only if missing:** `recruiting/playbook.md`, `recruiting/events.md`, `inbox/4-career-guides/`, `recruiting/strategy.md`, `focus.md`, `pitch.md`, `coffee-chat.md`, `outreach-drafts.md`, `recruiting/automation/todo-starter.json`, `tabs.json`.
 7. **Never touch:** `me/`, `people/`, `inbox/`, `recruiting/kits/`, `recruiting/applications/`, `recruiting/firms/`, `recruiting/tracker/`, `contact.json`, `base-resume.json`, `standard-answers.md`, `salary.md`,
    `companies.psv`, `seen.json`, `submit-queue.md`.
-8. **To dos tab missing in their tracker?** Make it as `/setup` step 8 describes. **Weekly Summary has no column H (Rejections This Week)?** Add the counts as `/setup` step 8 describes.
+8. **Strategy without the new parts?** If `recruiting/strategy.md` has no "My rule for Submit, Apply and Skip" or `focus.md` has no "Lanes", add those sections from the new version and keep everything they wrote. **To dos tab missing in their tracker?** Make it as `/setup` step 8 describes. **Weekly Summary has no column H (Rejections This Week)?** Add the counts as `/setup` step 8 describes.
 9. Run `scan.py --boards` once and the To dos sync once. If their jobs run in the cloud, run `make_cloud.py` (and `make_cloud_kits.py`), and tell them which files to upload again.
 10. Say what changed, what was tested and where the backup is.

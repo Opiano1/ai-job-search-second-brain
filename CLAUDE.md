@@ -15,7 +15,7 @@ I decide what goes out. If `recruiting/automation/my-setup.md` says "not set up"
   application and exact copies of what I sent. `recruiting/firms/`: notes per company.
 - `recruiting/rubric.md`: my bar for anything I send. `recruiting/cover-letter-template.md`: how every letter is written.
 - `recruiting/playbook.md`: what to do at each stage of the search, with my dates. `events.md`: careers events.
-- `recruiting/strategy.md`: my plan. `focus.md`: the companies I work on first. `pitch.md`, `coffee-chat.md`, `outreach-drafts.md`: what I say and send. Read the strategy before any job search advice.
+- `recruiting/strategy.md`: my plan. `focus.md`: the companies, or the role and place lanes, I work on first. `pitch.md`, `coffee-chat.md`, `outreach-drafts.md`: what I say and send. Read the strategy before any job search advice.
 - The tracker's **To dos** tab is my one list of what's pending. Every job and every update I share keeps it in step with the other tabs (`recruiting/automation/README.md`, "To dos").
 - `AGENTS.md`: how AI tools other than Claude use this folder.
 - `SETUP-GUIDE.md`: setup in full, and what to do when something goes wrong. `HOW-IT-WORKS.md`: my day, and who does what.
@@ -58,7 +58,7 @@ I decide what goes out. If `recruiting/automation/my-setup.md` says "not set up"
 | "prep me for [company]" | Interview brief. `/prep [company]` is a mock interview |
 | "draft outreach for [person] at [company]" | A short message for me to send |
 | "find alumni at [company]" | People who share my school or past employers |
-| "build my focus list", "write my pitch" | My companies in order, and what I say about myself |
+| "build my focus list", "write my pitch" | My companies in order, or my lanes if I search by role, my rule for Submit, Apply and Skip, and what I say about myself |
 | "where am I in the playbook?" | Reads the tracker and `playbook.md`, names my stage and why, and gives me the next three things |
 | "challenge my goal", "compare my offers" | Stages 1 and 7 of `playbook.md`. Asks me hard questions, scores against what I wrote, and leaves the decision to me |
 | "check my school's careers site", "check CareerGlobe" | Follows `recruiting/automation/school-careers.md`: new jobs and events |

@@ -4,7 +4,8 @@ description: Guided first-time setup of the job search system for any field. Che
 ---
 
 You are setting this up for someone who may not be technical. Plain words, short messages, at most three questions at a
-time. Their field can be anything: nursing, law, design, logistics. Assume nothing from this folder about what they want.
+time. Their field can be anything: nursing, law, design, logistics. So can their situation: working and looking, between jobs, changing careers,
+graduating or studying, with a list of target companies or none. Assume nothing from this folder about what they want. Never assume they are a student.
 If you aren't Claude, read `AGENTS.md` first: it translates the parts written for Claude.
 
 First read `recruiting/automation/my-setup.md`. If steps are already listed as done, say so and continue with the next one.
@@ -55,7 +56,10 @@ Skip what the documents already answer, but say what you found and let them corr
 - **Jobs.** Titles they want, best first. Then suggest other names companies use for the same job and let them pick. What would be
   "good enough"? Which similar-sounding titles are wrong?
 - **Level.** Years of experience, people managed, full time, part time, contract or internship, start date.
-- **Industries and companies.** Favourites, dream companies, ones to avoid, size.
+- **How they want to search.** Ask plainly: "Do you already know which companies you want, or would you rather find the best roles for your job and
+  places, wherever they are?" Both are fine, and many people do both. Write the answer under "How I search" in `recruiting/strategy.md`. With no
+  companies in mind, the search is built around roles and places (lanes) in steps 6 and 7, and no step waits for a company list.
+- **Industries and companies.** Favourites, dream companies, ones to avoid, size. Skip the company questions if they said "role first".
 - **Where they already look.** Ask for anything they already have: a list of target companies (a file in `inbox/3-other/`, a spreadsheet,
   or pasted), careers page links, job boards and newsletters they use, recruiters, professional bodies. Take all of it. Nothing of theirs is
   left out without asking. If they have nothing, say that's fine: you will suggest a list in steps 6 and 7.
@@ -67,7 +71,8 @@ Skip what the documents already answer, but say what you found and let them corr
 - **Shared background** for outreach: schools, past employers, communities.
 - **School**, if they are a student or recent graduate: which one, when the programme ends, the date they can start work, whether the school has a careers site or a coach, and dates when
   employers recruit there. For dates they don't know, leave [?] and add "Check my school's recruiting calendar" to To dos.
-- **Their week.** Hours for job search, and how many applications a week they want to send.
+- **Their situation and week.** Working, between jobs, changing careers, graduating. Any date that changes the plan (a notice period, an end of
+  benefits, a visa end date, a programme end), with its source. Hours for job search, and how many applications a week they want to send.
 - **On applications.** Which email address and phone number to use.
 Write `me/profile.md` with exactly these headings, because other scripts read them: `## Jobs`, `## Level`, `## Industries and companies`, `## Places`, `## Work permits`, `## Languages`,
 `## Salary`, `## Shared background`, `## My week`. Permits and pay go only under their own headings.
@@ -105,7 +110,12 @@ Fill `recruiting/automation/config.json`. Keep valid JSON, then load it once wit
   (forwarddeployed.fun) is forward deployed and deployment roles only: switch it on only for those. Clera is technology and start-ups: if on, set `clera_countries` to
   two-letter codes such as "FR". Switch off what doesn't fit.
 
-## 7. Target companies
+## 7. Target companies, or lanes
+- **Role first, with no list?** Don't press for companies. Build two or three lanes with them (a role and its other names, a level, the places) and
+  write them in `focus.md` under "Lanes", with a weekly number of applications for each. Make sure `searches`, `extra_boards` and the job alerts in
+  step 13 cover every lane: they are what finds the roles now. Then offer, without pressing, five to ten companies that hire for these lanes, as a
+  start they can ignore. Tell them the list grows by itself: the weekly review offers companies that keep showing up with High roles. Then go to
+  "Focus list" below, and skip the rest of this section if they said no to companies.
 - **Their list first.** Every company they gave in step 4 goes in, even one you would rank low. Ask for the tier (1 is best) and target roles for each,
   or suggest them and let them correct.
 - **Careers pages.** For each company, ask for the careers page link if they have it, or find it (the company's own site, not a job board).
@@ -116,7 +126,7 @@ Fill `recruiting/automation/config.json`. Keep valid JSON, then load it once wit
   reason for each from `me/`. They add, remove and approve. Theirs and yours are treated the same from then on.
 - Tell them they can change this any time, in plain words: "add a company: [name] [careers page link]", "add a job board: [name] [link]",
   "remove [company]", "show my companies and boards".
-- **Focus list.** Then do "build my focus list" from `/tracker`: 10 to 15 companies, 4 to 6 as first wave. Explain why in one line: depth beats volume. Fill `recruiting/strategy.md`
+- **Focus list.** Then do "build my focus list" from `/tracker`: 10 to 15 companies, 4 to 6 as first wave, or the lanes above, or both. Explain why in one line: depth beats volume. Fill `recruiting/strategy.md`
   with them now or later, two questions at a time.
 - **Playbook.** Read `recruiting/playbook.md`, say which stage they are in and why, and fill in "My dates" from their start date and what they told you. Dates you suggest are marked "suggested". Dates from
   their school carry the source.
@@ -158,6 +168,9 @@ Contacts with people they already know who could help. Add this week's row to We
   `not_read_search_by_hand`, say so and try another address with `find_feeds.py`, or leave it for the morning job to search by name. Ask which are wrong and why, fix `config.json`, and run
   it again until most of the list is worth reading. Nothing found usually means the titles are too narrow: add synonyms.
 - Put the roles in New Leads as `/leads` describes, then run `scan.py --commit`. Test the cleanup with one role they mark Skip.
+- **Practise the daily choice** on these real roles, together, in New Leads: show them the Status column, and let them set a few to Submit, Apply and Skip,
+  saying why. From their reasons, write their rule under "My rule for Submit, Apply and Skip" in `recruiting/strategy.md` and show it to them.
+  Tell them this is their daily 10 minutes, and that the evening job acts on what they set.
 - Offer to build one full kit now for the role they like most, so they see the result.
 
 ## 11. What may be sent
@@ -177,8 +190,10 @@ more whether they may be sent, and to which address of theirs.
 GitHub account and about ten steps from them. The other needs nothing more, but waits until the computer is awake. For the cloud, follow
 `recruiting/automation/cloud-setup.md`, one step at a time. They can start on this computer and move later by saying "move my morning scan to the cloud".
 
-**Application kits: this computer, or also the cloud?** Start with this computer. Mention once that `cloud-kits-setup.md` lets them run in the cloud too, and that it puts their resume and facts in a private
-GitHub repository. Offer it only after the cloud scan works, and never press.
+**Evening kits: this computer, or the cloud?** Once the morning scan works, ask this as a real choice, in plain words. On this computer: nothing more to
+set up, but the computer must be on and awake at that time. In the cloud: it runs while the computer is off, up to 6 kits an evening, but it puts their
+resume and facts in a private GitHub repository, and they say "collect my kits" to bring them here. If they choose the cloud, follow
+`recruiting/automation/cloud-kits-setup.md` one step at a time, exactly as for the scan. Both ways, sending still waits for their yes on this computer.
 
 **Jobs on this computer.** Create a scheduled task in the Claude app for the kits, and one for the scan if it isn't in the cloud. Each prompt gives this folder's
 full path, says to read `CLAUDE.md`, `recruiting/automation/README.md` and `recruiting/automation/submit.md`, then follow `apply-kits` or `leads`, and repeats:
@@ -214,4 +229,6 @@ After the first morning scan, check that an alert email was read; if none came, 
 ## 14. Finish
 Check that `recruiting/automation/submit.md`, `my-setup.md` and the scheduled tasks all say the same about sending, times and email. Set the status in `my-setup.md`
 to "set up" with the date. Then tell them, in a few lines: what works and was tested, what wasn't tested, and what's still [?]. Show them the first
-table in `HOW-IT-WORKS.md` with their own times in it, their stage in `recruiting/playbook.md` with the next three things to do, and the tracker link.
+table in `HOW-IT-WORKS.md` with their own times in it, and "Your 10 minutes each day" with their own times: when the summary arrives, by when to mark
+New Leads, and when the Submit list shows up. Then their stage in `recruiting/playbook.md` with the next three things to do, and the tracker link.
+End with the three things to say most often: "what should I do now?", "submitted [company]" and "weekly review".

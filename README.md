@@ -1,6 +1,6 @@
 <div align="center">
 
-# Your AI recruiting assistant
+# Your AI job search assistant
 
 **Finding jobs that match your interests, preparing your resume and tracking every application can be overwhelming. With AI, it shouldn't be.**
 
@@ -10,7 +10,9 @@
 
 ### [⬇️ Download it](https://github.com/Opiano1/ai-job-search-second-brain/archive/refs/heads/main.zip) &nbsp;·&nbsp; [📖 Setup guide](SETUP-GUIDE.md) &nbsp;·&nbsp; [🤖 Which AI tool?](OTHER-AI-TOOLS.md)
 
-Free. Any field. No coding. Set it up with Claude, ChatGPT or another AI tool.
+Free. Any field, any level. No coding. Set it up with Claude, ChatGPT or another AI tool.
+
+For anyone looking for work: changing jobs, between jobs, changing careers, graduating or studying. With a list of dream companies, or with none at all.
 
 </div>
 
@@ -18,9 +20,9 @@ Free. Any field. No coding. Set it up with Claude, ChatGPT or another AI tool.
 
 ## How it works
 
-1. **You tell it about you.** Your target companies, the roles you want, your past resumes and cover letters, and anything else that matters, such as places and visas.
-2. **Every morning, it looks for jobs.** It goes through company career pages, job boards, your job alerts and INSEAD's CareerGlobe, and puts the matches in **New Leads**.
-3. **You pick.** Mark each one Submit, Apply or Skip.
+1. **You tell it about you.** The roles you want, the places, your past resumes and cover letters, and anything else that matters, such as visas and pay. Target companies if you have them. No list? It searches the whole market for your roles and places, and helps you choose where to put your effort.
+2. **Every morning, it looks for jobs.** It goes through your job alert emails, job boards, company careers pages and your school's careers site if you have one, and puts the matches in **New Leads**, scored for you.
+3. **You pick, in about 10 minutes a day.** In New Leads, set each new role to **Submit**, **Apply** or **Skip**. The evening job takes it from there.
 4. **It prepares everything.** A tailored resume, a cover letter and an answer for each question on the form.
 5. **You review and submit, or it submits for you** if you give it permission.
 6. **It tracks every application**, shows which stage each one is at, counts your rejections, interviews and reply rate week by week, and tells you what to do next.
@@ -31,11 +33,12 @@ The more you tell it, the better it gets, and you can improve it as you use it.
 
 | | |
 |---|---|
-| 🔎 **Finds** | Every morning it reads company career pages, open job boards, your LinkedIn and Indeed alert emails, and INSEAD's CareerGlobe if you use it. It scores each role for you and flags visa, language and years of experience |
+| 🔎 **Finds** | Every morning it reads your LinkedIn and Indeed alert emails, open job boards, the boards for your field, company careers pages, and your school's careers site if you use one. It scores each role for you and flags visa, language and years of experience |
 | ✍️ **Prepares** | For each role you pick: a one-page resume, a cover letter and the form answers. Every claim comes from facts you checked. A second AI reviewer grades the drafts before you see them |
 | 📨 **Applies, your way** | **Apply**: everything is ready, you review and send. **Submit**: it fills in the form and sends it after your yes. **Skip**: you never see it again |
 | 🧭 **Guides** | A playbook with seven stages, from "what do I want?" to "which offer?". One To dos list says what to do next, and why |
-| 🤝 **Gets you to people** | A focus list, your pitch, alumni to look for, messages in your own voice, coffee chat prep and follow-up dates |
+| 🧠 **Keeps you strategic** | A focus list of companies, or a few role and place lanes if you have no list, clear rules for what gets Submit, Apply or Skip, and a weekly review with your reply rate that says what to change |
+| 🤝 **Gets you to people** | Your pitch, people you share a school, employer or community with, messages in your own voice, coffee chat prep and follow-up dates |
 | 🎤 **Preps you** | A company brief with sources, likely questions and a mock interview |
 
 ## Start here
@@ -69,21 +72,34 @@ Then open the folder in your AI tool and paste the prompt from `SETUP-PROMPT.md`
 
 | When | It does | You do |
 |---|---|---|
-| Morning | Finds and scores new roles, sends you a summary | Mark each one Submit, Apply or Skip |
-| Evening | Prepares the documents | Read them, say yes, or send them yourself |
+| Morning | Finds and scores new roles, puts them in New Leads, sends you a summary | In New Leads, set each one's Status to Submit, Apply or Skip, before the evening job |
+| Evening | Prepares a resume, letter and form answers for every Submit and Apply role | Say yes to the Submit list. Read the Apply ones and send them yourself |
 | Any time | Keeps the tracker and To dos in step | Tell it what happened: "I messaged Sam", "they invited me to interview" |
 | Weekly | Shows what moved and what is stuck, with your reply rate | Say "weekly review" |
 
+**The three choices**
+
+| Set Status to | Use it when | What happens |
+|---|---|---|
+| **Submit** | A strong fit with a simple form, and you're happy for it to go out after one check | Prepared in the evening, then sent after one yes from you to the whole list |
+| **Apply** | A role that matters a lot, or where you want to read every word first | Prepared in the evening. You review it, change anything, send it, and say `submitted [company]` |
+| **Skip** | Not for you | Moves to Dismissed and never comes back |
+
+Leave a role as **New** if you're not sure: it waits, and the summary reminds you after three days. Setup helps you write your own rule for each choice.
+
 **Things to say:** `what should I do now?` · `where am I in the playbook?` · `prepare application material for this role: [link]` · `find alumni at [company]` · `coffee chat with [person]` · `prep me for [company]` · `weekly review`
 
-## At INSEAD?
+## Who it's for
 
-- **Made for recruiting from P3 onwards**, when classes, applications, events and coffee chats all land at once.
-- **CareerGlobe is built in.** It reads new jobs and events from your own signed-in browser, scores them and tells you which events are worth your time. You choose who registers.
-- **Bring your own careers guides.** Drop your copies into `inbox/4-career-guides` and your plan, resume format and dates follow them. The guides are not in this repository, and please don't upload them anywhere.
-- **It works alongside your coach.** The playbook tells you what to have ready before you book them.
+| If you are | It helps you |
+|---|---|
+| Working and looking for the next job | Search quietly every morning, apply to the few that fit, and keep track without a spreadsheet of your own |
+| Between jobs | Keep a steady weekly rhythm, see your reply rate, and change course when the numbers say so |
+| Changing careers | Find the titles your experience fits, name the doubt an employer will have, and build proof against it |
+| Graduating or studying | Plan around your school's dates, use your careers guides and, at INSEAD, read CareerGlobe ([For students](SETUP-GUIDE.md#for-students)) |
+| Without a list of target companies | Search by role and place across the whole market. Companies that keep showing up with good roles are offered to you as targets |
 
-At another school? [See "For students"](SETUP-GUIDE.md#for-students). This is a student's personal project, not an INSEAD product.
+Built by a student for their own search and shared. Not an INSEAD product.
 
 ## You stay in control
 

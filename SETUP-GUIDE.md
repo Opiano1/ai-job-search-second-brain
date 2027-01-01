@@ -1,12 +1,14 @@
 # Setup guide, step by step
 
-For anyone. You don't need to know how to code, and you don't need anything installed yet. You click, copy, paste and answer questions, and the AI does the technical part.
+For anyone looking for work, in any field and at any level, with or without a list of target companies. You don't need to know how to code, and you don't need anything installed yet. You click, copy, paste and answer questions, and the AI does the technical part.
 
 **The short version:** install the Claude app, Python and Chrome. Download this folder. Put your resume in it. Open the folder in Claude, paste one prompt, answer the questions.
 
 **Using ChatGPT, Gemini, Cursor or Copilot instead?** Read [Which AI tool should I use?](OTHER-AI-TOOLS.md) first, then come back for steps A2 to A5.
 
-**At INSEAD, or another school with its own careers site?** Do Part A, then read [For students](#for-students).
+**A student whose school has its own careers site** (INSEAD's CareerGlobe is built in)? Do Part A, then read [For students](#for-students).
+
+**Once it runs,** your part is about 10 minutes a day: mark each new role Submit, Apply or Skip. [Your 10 minutes each day](HOW-IT-WORKS.md#your-10-minutes-each-day) shows exactly how.
 
 **How to use this page.** Do Part A to get it running. That is enough for daily use. Part B makes the morning scan run while your computer is off. Part C does the same for the application
 documents, and is optional. If a screen looks different from what you read here, tell Claude what you see: menus change.

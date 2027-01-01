@@ -52,5 +52,6 @@ step whose permission is "no". If a step fails, carry on and say so in the summa
 
 9. **Summary.** The tracker link; the three to dos to do next, and any overdue; High roles (company, title, place, one reason or warning); counts of Medium and Low; target
    companies with new openings; companies not on the list yet; follow-ups due; kits waiting to be submitted; roles not triaged for 3 days; how many High roles were left out for being older than `fresh_hours` (`older_high_roles_left_out`), with a few examples. End with what to
-   do: set Status to Submit, Apply or Skip. If email is allowed, send it once per day, only to the address in `my-setup.md`, after checking Sent for
+   do, in one line: open New Leads and set each new role's Status to Submit, Apply or Skip before the evening kits job (its time from `my-setup.md`),
+   with my rule from `recruiting/strategy.md` if there is one. If email is allowed, send it once per day, only to the address in `my-setup.md`, after checking Sent for
    today's. No phone number, resume text or form answers in it.

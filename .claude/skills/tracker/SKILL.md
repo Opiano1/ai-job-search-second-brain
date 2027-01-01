@@ -122,6 +122,11 @@ the tracker must always show the same stage.
 ## "Build my focus list", "write my pitch", "review my job search strategy"
 - **Focus list.** From `me/profile.md`, Target Companies and Contacts, score companies with the five questions in `recruiting/strategy.md`. Propose 10 to 15, 4 to 6 as first wave, with the
   reason and what is unknown. After my yes: `recruiting/focus.md`, and "FOCUS, first wave." or "FOCUS, second wave." at the start of their Notes in Target Companies. Then sync.
+  No target companies, or "How I search" says role first: propose two or three lanes instead (a role and its other names, a level, the places), from
+  my profile and what the scans found, each with a weekly number of applications. Write them under "Lanes" in `focus.md`. Check that `searches` and
+  my job alerts cover each lane, and say which are missing.
+- **My rule for Submit, Apply and Skip.** Ask what made me pick or skip recent roles, then write the three lines in `recruiting/strategy.md`. Change them
+  only with me.
 - **Pitch.** Ask what I want people to remember. Write the three versions in `recruiting/pitch.md` from my facts, tagged, in my voice. Let me say them aloud and change words.
 - **Strategy.** Go through `recruiting/strategy.md` with me, two questions at a time. Fill the [?] only with what I say. In a later review: what did we learn, what changes.
 
@@ -141,7 +146,8 @@ differences in titles, dates and numbers, and draft a headline from `recruiting/
 
 ## "Weekly review"
 1. Read To dos, Pipeline, Contacts, New Leads, Weekly Summary, `recruiting/focus.md` and `recruiting/strategy.md`.
-2. Show: the totals in Weekly Summary N1:O15 (sent, waiting, rejected, interviews, reply rate, reply rate for applications 14+ days old) and how they moved since last week; active applications by stage; upcoming interviews; overdue follow-ups; applications whose Stage Date is more than 14 days old;
+2. Role first or lanes: the reply rate for each lane (Pipeline rows whose title fits it), and companies with two or more High roles in New Leads, Pipeline
+   or Dismissed in the last four weeks that aren't in Target Companies yet: offer to add them ("add a company"). Show: the totals in Weekly Summary N1:O15 (sent, waiting, rejected, interviews, reply rate, reply rate for applications 14+ days old) and how they moved since last week; active applications by stage; upcoming interviews; overdue follow-ups; applications whose Stage Date is more than 14 days old;
    untriaged High roles; kits ready but not sent; people with no follow-up date. Then ask: what did this week teach me, and which focus companies move up, down or out?
 3. Update this week's row: Interviews Scheduled, Contacts Made (people whose Last Outreach Date is this week), Key Actions Taken, Notes.
 4. Clear To dos with me: for each line overdue by a week, do it, move it or skip it. End with the three things to do next week, most important first.

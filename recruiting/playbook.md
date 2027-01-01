@@ -8,7 +8,7 @@ Status: not dated yet. `/setup` asks when you want to start the job, and when yo
 |---|---|---|---|
 | 1. Know what you want | One sentence names the job, the kind of company, the place and the start date | Week 1 | [?] |
 | 2. Prove it | Facts checked, resume and LinkedIn agree, pitch said aloud | Weeks 1 to 2 | [?] |
-| 3. Choose few targets | 10 to 15 focus companies, 4 to 6 in the first wave, permits checked | Week 2 | [?] |
+| 3. Choose few targets | 10 to 15 focus companies (4 to 6 first), or 2 or 3 role and place lanes if you have no list, and a rule for Submit, Apply and Skip | Week 2 | [?] |
 | 4. Meet people | Three conversations at first-wave companies | From week 2, every week | [?] |
 | 5. Apply well | Each application is tailored, and someone inside knows about it where possible | When a role opens | [?] |
 | 6. Interview | Six stories ready, a brief for each company, one mock interview before each real one | When invited | [?] |
@@ -30,6 +30,8 @@ Say: `write my pitch`, `compare my LinkedIn with my resume`, `/stories`.
 
 ## 3. Choose few targets
 Say: `build my focus list`.
+- No dream companies? Choose lanes instead: a role, a level, the places. Aim at the market, not at names, and let the companies that keep appearing become targets.
+- Write your rule for Submit, Apply and Skip, so the daily choice takes minutes.
 - Check permits, language and years of experience at the source before you spend an evening on a role.
 - The morning scan shows you the whole market. Your focus list gets your time.
 
@@ -56,6 +58,17 @@ Say: `compare my offers`.
 - Score each offer against your sentence from stage 1: the daily work, the people, what you learn, the place, the permit, the pay.
 - Get it in writing before you turn anything else down. If your school has rules about offers, read them first.
 - Tell everyone who helped you, whatever you choose.
+
+## If you are between jobs
+
+- Keep office hours: the same start time every day, and a stop time. The morning scan and To dos give the day its shape.
+- Set a weekly number of tailored applications and conversations you can keep, and let the weekly review's reply rate tell you whether to change the resume, the level or the lane.
+- Income, benefits or visa deadlines change the plan: tell Claude the date, and it goes into To dos.
+
+## If you are changing careers
+
+- Name the two or three titles your experience fits today, and one bridge role if the jump is big.
+- The doubt an employer will have is usually "can they do this here?". Build one piece of proof in the new field (stage 2) before you apply widely.
 
 ## If you are at a business school
 
